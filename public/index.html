@@ -1,21 +1,49 @@
+<!--&nbsp is whitespace-->
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-  	<meta name="viewport" content="user-scalable=no,initial-scale=1,maximum-scale=1,minimum-scale=1,width=device-width">
-    <!-- socket.io -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.2.0/socket.io.js"></script>
-    <!-- p5 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/p5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/addons/p5.dom.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.9.0/addons/p5.sound.min.js"></script>
-    <!-- p5.touchgui -->
-    <script src="https://unpkg.com/p5.touchgui@0.5.2/lib/p5.touchgui.js"></script>
-    <!-- p5.multiplayer-->
-    <script src="lib/p5.multiplayer.js"></script>
-    <!-- p5 sketch -->
-    <script src="index.js"></script>
-    <style> body {padding: 0; margin: 0;} </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Online Stratego</title>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="index.js"></script>
   </head>
-  <body>
+  <body scroll="no" style="overflow: hidden;">
+    <div id="menuScreen" class="">
+      <h1 style="padding-top: 30px;" class="center-within">Online Stratego</h1>
+      <div style="padding-top: 50px" class="center-within">
+        <input id="publicInput" type="checkbox" name="public" checked>Public &nbsp&nbsp</input>
+        <button type="submit"" class="" id="newGameButton">Create New Game</button>
+      </div>
+      <div style="padding-top: 30px" class="center-within">
+        <input type="text" placeholder="Enter Game Code" id="gameCodeInput" />
+        <button type="submit" class="" id="joinGameButton">Join Game</button>
+      </div>
+      <table class="center-horizontal center-text styled-table">
+        <thead><th class="border" colspan="2">Public Rooms</th></thead>
+        <tbody id="publicRooms"></tbody>
+      </table>
+      <button style="position: absolute; left: 1vh; bottom: 1vh; font-size: 3vh;" class="center-within" id="instructionButton">How To Play</button>
+    </div>
+    <div style="display: none;" id="instructionScreen">
+      <img class="center-absolute" style="height:100vmin; width:100vmin" src="images/strategorules.png">
+      <button style="font-size: 3vh;" id="backButton">Back</button>
+    </div>
+
+    <div id="gameScreen" class="display-none">
+      <div style="font-size: 3vh">Your game code is: <span id="gameCodeDisplay"></span></div>
+      <div style="font-size: 4vh;" id="turnText"></div>
+      <div class="uninteractable grid-container center-absolute">
+        <div id="setupPanel"></div>
+        <div id="board" class="uninteractable grid"></div>
+      </div>
+      <div style="top: 99%; left: calc(100% - 2vh)" class="uninteractable grid-container right-absolute">
+        <div style="grid-template-columns: repeat(5, 9.2vh); grid-template-rows: repeat(8, 9.2vh);" id="units" class="uninteractable grid"></div>
+      </div>
+      <button style="font-size: 3vh; margin-top: 5px;" type="submit" class="display-none" id="cancelButton">Cancel</button>
+      <button style="font-size: 3vh; margin-top: 5px;" type="submit" class="display-none" id="confirmBoard">Confirm Layout (<span id="confirmed">0</span>/2)</button>
+    </div>
   </body>
 </html>

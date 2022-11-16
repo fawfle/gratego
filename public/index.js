@@ -1,205 +1,97 @@
-/*
-p5.multiplayer - CLIENT
+//import * as utils from "./clientutils.js";
+import * as clientgame from "./clientgame.js";
+// ignore
+const socket = io();
 
-This 'client' sketch is intended to be run in either mobile or 
-desktop browsers. It sends a basic joystick and button input data 
-to a node server via socket.io. This data is then rerouted to a 
-'host' sketch, which displays all connected 'clients'.
+const gameScreen = document.getElementById("gameScreen");
+const menuScreen = document.getElementById("menuScreen");
+const newGameBtn = document.getElementById("newGameButton");
+const joinGameBtn = document.getElementById("joinGameButton");
+const instructionScreen = document.getElementById("instructionScreen");
+const gameCodeInput = document.getElementById("gameCodeInput");
+const gameCodeDisplay = document.getElementById("gameCodeDisplay");
+const publicInput = document.getElementById("publicInput");
+const cancelBtn = document.getElementById("cancelButton");
+const publicRoomTable = document.getElementById("publicRooms");
+const board = document.getElementById("board");
+const unitsBoard = document.getElementById("units");
+// create divs w/ ids in my board (only once)
+for (let i = 0; i < 100; i++) board.innerHTML += `<div id="${i}"></div>`;
+for (let i = 0; i < 40; i++) unitsBoard.innerHTML += `<div id="units${i}"></div>`;
+let game = new clientgame.GameHandler(socket);
+// add esc to deselect all
+document.addEventListener("keydown", (k) => {
+  if (k.keyCode === 27) game.deselectAll();
+});
 
-Navigate to the project's 'public' directory.
-Run http-server -c-1 to start server. This will default to port 8080.
-Run http-server -c-1 -p80 to start server on open port 80.
-
-*/
-
-////////////
-// Network Settings
-// const serverIp      = 'https://yourservername.herokuapp.com';
-const serverIp      = 'https://p5-multiplayer.glitch.me';
-// const serverIp      = '127.0.0.1';
-const serverPort    = '3000';
-const local         = false;   // true if running locally, false
-                              // if running on remote server
-
-// Global variables here. ---->
-
-// Initialize GUI related variables
-let gui         = null;
-let button      = null;
-let joystick    = null;
-let joystickRes = 4;
-let thisJ       = {x: 0, y: 0};
-let prevJ       = {x: 0, y: 0};
-
-// Initialize Game related variables
-let playerColor;
-let playerColorDim;
-
-// <----
-
-function preload() {
-  setupClient();
+function reset() {
+  gameCodeInput.value = "";
+  gameCodeDisplay.innerText = "";
+  setActive(menuScreen, true);
+  setActive(gameScreen, false);
+  console.log(game.state);
+  if (!(game.state === "setup" || game.state === "waiting")) game.hardReset();
+  toggleInstructions(false);
 }
 
-function setup() {
-  createCanvas(windowWidth, windowHeight);
-
-  // Client setup here. ---->
-  
-  gui = createGui();
-
-  setPlayerColors();
-  setupUI();
-
-  // <----
-
-  // Send any initial setup data to your host here.
-  /* 
-    Example: 
-    sendData('myDataType', { 
-      val1: 0,
-      val2: 128,
-      val3: true
-    });
-
-     Use `type` to classify message types for host.
-  */
-  sendData('playerColor', { 
-    r: red(playerColor)/255,
-    g: green(playerColor)/255,
-    b: blue(playerColor)/255
-  });
-} 
-
-function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
+function joinGame(room) {
+  socket.emit("joinGame", room);
 }
-
-function draw() {
-  background(0);
-
-  if(isClientConnected(display=true)) {
-    // Client draw here. ---->
-
-    drawGui();
-
-    // <---
+socket.on("init", (room, playerNumber) => {
+  setActive(menuScreen, false);
+  setActive(gameScreen, true);
+  setActive(cancelBtn, true);
+  gameCodeDisplay.innerText = room;
+  game.playerNumber = playerNumber;
+  game.reset();
+});
+socket.on("move", (data) => {
+  game.handleMove(data);
+});
+socket.on("updateConfirmed", (confirmedPlayers) => game.updateConfirmed(confirmedPlayers));
+socket.on("bothConnected", () => {
+  console.log("connected with opponent");
+  setActive(cancelBtn, false);
+});
+socket.on("disconnected", () => {
+  alert("oppponent disconnected");
+  reset();
+});
+socket.on("gameEnded", () => {
+  reset();
+});
+socket.on("joinError", (count) => alert(count > 1 ? "players already in game" : "game not found"));
+socket.on("updatePublicRooms", (rooms) => {
+  publicRoomTable.innerHTML = "";
+  rooms = Object.values(rooms);
+  for (let room of rooms) {
+    publicRoomTable.innerHTML += `<tr class="border"><td class="border">${room}</td><td><button id="${room}">Join</button></td></tr>`;
+    document.getElementById(room).onclick = () => joinGame(room);
   }
+});
+socket.on("alert", (message) => alert(message));
+joinGameBtn.onclick = () => {
+  const room = gameCodeInput.value;
+  if (room !== "") joinGame(room);
+  gameCodeInput.value = "";
+};
+newGameBtn.onclick = () => socket.emit("newGame", publicInput.checked);
+cancelBtn.onclick = () => {
+  reset();
+  socket.emit("cancelGame");
+};
+// handle url rooms
+const queryString = window.location.search;
+const urlParams = new URLSearchParams(queryString);
+if (urlParams.has("room")) joinGame(urlParams.get("room"));
+
+function setActive(object, active) {
+  object.style.display = active ? "block" : "none";
 }
 
-// Messages can be sent from a host to all connected clients
-function onReceiveData (data) {
-  // Input data processing here. --->
-
-  if (data.type === 'timestamp') {
-    print(data.timestamp);
-  }
-
-  // <----
-
-  /* Example:
-     if (data.type === 'myDataType') {
-       processMyData(data);
-     }
-
-     Use `data.type` to get the message type sent by host.
-  */
+function toggleInstructions(active) {
+  instructionScreen.style.display = active ? "block" : "none";
+  menuScreen.style.display = active ? "none" : "block";
 }
-
-////////////
-// GUI setup
-function setPlayerColors() {
-  let hue = random(0, 360);
-  colorMode(HSB);
-  playerColor = color(hue, 100, 100);
-  playerColorDim = color(hue, 100, 75);
-  colorMode(RGB);
-}
-
-function setupUI() {
-  // Temp variables for calculating GUI object positions
-  let jX, jY, jW, jH, bX, bY, bW, bH;
-  
-  // Rudimentary calculation based on portrait or landscape 
-  if (width < height) {
-    jX = 0.05*width;
-    jY = 0.05*height;
-    jW = 0.9*width;
-    jH = 0.9*width;
-    
-    bX = 0.05*windowWidth;
-    bY = 0.75*windowHeight;
-    bW = 0.9*windowWidth;
-    bH = 0.2*windowHeight;
-  }
-  else {
-    jX = 0.05*width;
-    jY = 0.05*height;
-    jW = 0.9*height;
-    jH = 0.9*height;
-    
-    bX = 0.75*windowWidth;
-    bY = 0.05*windowHeight;
-    bW = 0.2*windowWidth;
-    bH = 0.9*windowHeight;
-  }
-  
-  // Create joystick and button, stylize with player colors
-  joystick = createJoystick("Joystick", jX, jY, jW, jH);
-  joystick.setStyle({
-    handleRadius:     joystick.w*0.2, 
-    fillBg:           color(0), 
-    fillBgHover:      color(0), 
-    fillBgActive:     color(0), 
-    strokeBg:         playerColor, 
-    strokeBgHover:    playerColor, 
-    strokeBgActive:   playerColor, 
-    fillHandle:       playerColorDim, 
-    fillHandleHover:  playerColorDim, 
-    fillHandleActive: playerColor,
-    strokeHandleHover:  color(255),
-    strokeHandleActive: color(255)
-  });
-  joystick.onChange = onJoystickChange;
-  
-  button = createButton("Interact", bX, bY, bW, bH);
-  button.setStyle({
-    textSize: 40,
-    fillBg: playerColorDim,
-    fillBgHover: playerColorDim,
-    fillBgActive: playerColor
-  });
-  button.onPress = onButtonPress;
-}
-
-////////////
-// Input processing
-function onJoystickChange() {  
-  thisJ.x = floor(joystick.val.x*joystickRes)/joystickRes;
-  thisJ.y = floor(joystick.val.y*joystickRes)/joystickRes;
-  
-  if (thisJ.x != prevJ.x || thisJ.y != prevJ.y) {
-    let data = {
-      joystickX: thisJ.x,
-      joystickY: thisJ.y
-    }
-    sendData('joystick', data);
-  }
-  
-  prevJ.x = thisJ.x;
-  prevJ.y = thisJ.y;
-}
-
-function onButtonPress() {
-  let data = {
-    button: button.val
-  }
-  
-  sendData('button', data);
-}
-
-/// Add these lines below sketch to prevent scrolling on mobile
-function touchMoved() {
-  // do some stuff
-  return false;
-}
+document.getElementById("backButton").onclick = () => toggleInstructions(false);
+document.getElementById("instructionButton").onclick = () => toggleInstructions(true);

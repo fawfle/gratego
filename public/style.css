@@ -1,0 +1,177 @@
+/* idk if border or outline is better*/
+:root {
+  --primary-color: green;
+  --secondary-color: white;
+}
+
+body {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+}
+.center-within {
+  justify-content: center;
+  margin: 0 auto;
+  display: flex;
+}
+.unselectable {
+  -moz-user-select: -moz-none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+.fill-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.center-absolute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.right-absolute {
+  position: absolute;
+  top: 100%;
+  left: 100%;
+  transform: translate(-100%, -100%);
+}
+.center-horizontal {
+  position: absolute;
+  left: 50%;
+  margin-right: -50%;
+  transform: translate(-50%, 0);
+}
+.display-none {
+  display: none;
+}
+.center-text {
+  text-align: center;
+}
+.grid-container {
+  display: inline-block;
+  border: 0.5vh solid black;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 9.2vh);
+  grid-template-rows: repeat(10, 9.2vh);
+  grid-gap: 0.5vh;
+}
+.grid > div {
+  /* center the cell content */
+  /*justify-content: center;
+  align-items: center;
+  display: flex;*/
+  text-align: left;
+  vertical-align: top;
+  padding-left: 0.5vh;
+  font-family: Arial;
+  font-size: 4vh;
+  font-weight: bold;
+  /*background-color: transparent;*/
+  outline: 0.5vh solid black;
+  pointer-events: auto;
+  color: black;
+  position: relative;
+}
+.grid > div:hover {
+  /* not opacity for black tint but also theres probably a way and i did this originally idk*/
+  background-color: rgba(0, 0, 0, 0.1);
+}
+.hilighted {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  position: relative;
+}
+.hilighted2 {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+  position: relative;
+}
+.selected {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  position: relative;
+}
+.border {
+  border: 2px solid var(--secondary-color);
+}
+.styled-table {
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 0.9em;
+  font-family: sans-serif;
+  min-width: 400px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+.no-clicks {
+  pointer-events: none;
+}
+.uninteractable {
+  pointer-events: none;
+  -moz-user-select: -moz-none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+#setupPanel {
+  background: rgba(0, 0, 0, 1);
+  opacity: 0.5;
+  width: 96.5vh;
+  height: calc(96.5vh * 0.6);
+  z-index: 2;
+  position: absolute;
+  pointer-events: auto;
+}
+button {
+  background-color: #4caf50; /* Green */
+  border: none;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover {
+  background-color: #3e8e41;
+}
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  -moz-user-select: -moz-none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+/* 
+thank you mr sosuke
+https://codepen.io/sosuke/pen/Pjoqqp
+this gets filter
+*/
+.unit-colorize {
+  filter: invert(7%) sepia(100%) saturate(7414%) hue-rotate(248deg) brightness(104%) contrast(142%);
+}
+.enemy-colorize {
+  filter: invert(15%) sepia(100%) saturate(7445%) hue-rotate(4deg) brightness(111%) contrast(115%);
+}
+.fill-image {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  margin: 0 auto;
+  top: 0;
+  left: 0;
+  border: none;
+}
+.unknown {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  text-align: center !important;
+  vertical-align: none !important;
+  padding-left: 0vh !important;
+  font-size: 5vh !important;
+}
