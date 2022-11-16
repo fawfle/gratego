@@ -1,3 +1,5 @@
+const { Game } = require("./game");
+
 let games = {};
 let publicGames = {};
 
@@ -97,10 +99,6 @@ function searchRoomId(roomId_, array_) {
   }
 }
 
-function getObjKey(obj, value) {
-  return Object.keys(obj).find((key) => obj[key] === value);
-}
-
 function deleteGame(socket) {
   console.log(`game deleted (${socket.room})`);
   if (socket.room !== undefined) {
@@ -117,3 +115,17 @@ function updatePublicRooms() {
 function emitToRoom(room, message) {
   io.sockets.in(room).emit(message);
 }
+// utils
+function makeid(length) {
+  var result = "";
+  var characters = "123456789";
+  for (let i = 0; i < length; i++) {
+    result += characters.charAt(Math.floor(Math.random() * characters.length));
+  }
+  return result;
+}
+
+function getObjKey(obj, value) {
+  return Object.keys(obj).find((key) => obj[key] === value);
+}
+
