@@ -1,19 +1,15 @@
 let rooms = {};
 let publicRooms = {};
 
-let express = require('express');
-let app = express();
+// server stuff
+const express = require('express');
+const app = express();
 const http = require("http").Server(app);
-let port = Number(process.env.PORT || 3000);
-
+const port = Number(process.env.PORT || 3000);
+const io = require("socket.io")(http);
 app.use(express.static('public'));
 http.listen(port, () => console.log(`App listening on port ${port}`));
 
-////////////
-// Start socket.io
-let socket = require('socket.io');
-
-// Connect it to the web server
 
 
 ////////////
