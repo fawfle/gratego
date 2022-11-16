@@ -5,11 +5,15 @@ let publicGames = {};
 
 // server stuff
 const express = require('express');
+var assets = require('./lib/assets'); // library i yoinked
 const app = express();
 const http = require("http").Server(app);
 const port = Number(process.env.PORT || 3000);
 const io = require("socket.io")(http);
+
 app.use(express.static('public'));
+app.use("/assets", assets);
+
 http.listen(port, () => console.log(`App listening on port ${port}`));
 
 io.sockets.on('connection', newConnection);
