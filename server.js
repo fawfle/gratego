@@ -1,24 +1,20 @@
-// Create dictionaries for tracking hosts, clients, and rooms
-let hosts   = {};
-let clients = {};
-let rooms   = {};
+let rooms = {};
+let publicRooms = {};
 
-////////////
-// Setup express web server and listen on port 3000
 let express = require('express');
 let app = express();
-let port=Number(process.env.PORT || 3000);
-let server = app.listen(port);
+const http = require("http").Server(app);
+let port = Number(process.env.PORT || 3000);
 
 app.use(express.static('public'));
-console.log("My socket server is running on port " + port);
+http.listen(port, () => console.log(`App listening on port ${port}`));
 
 ////////////
 // Start socket.io
 let socket = require('socket.io');
 
 // Connect it to the web server
-let io = socket(server);
+
 
 ////////////
 // Setup a connection
