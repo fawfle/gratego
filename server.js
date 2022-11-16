@@ -26,6 +26,7 @@ function newConnection(socket) {
     socket.emit("init", room, socket.player);
   }
   function newGame(room) {
+    console.log(`New Game ${room} (${socket.id})`)
     games[room] = new Game();
     connectGame(room);
   }
