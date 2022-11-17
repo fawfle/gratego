@@ -298,6 +298,6 @@ export function getFilter(hexcode) {
   const rgb = hexToRgb(hexcode);
   const color = new Color(rgb[0], rgb[1], rgb[2]);
   const solver = new Solver(color);
-  return solver.solve();
+  return solver.solve().filter;
   // result.filter
 }
