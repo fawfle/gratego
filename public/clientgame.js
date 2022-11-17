@@ -259,10 +259,11 @@ export class GameHandler {
   }
   setUnitActive(rank) {
     for (let i = 0; i < 40; i++) {
-      if (unitList[i] = rank) {
-        if (document.getElementById(`units${i}`).classList.contains("disabled")) {
-          document.getElementById(`units${i}`).classList.remove("disabled");
-          return;
+      if (unitList[i] === rank) {
+        let e = document.getElementById(`units${i}`);
+        if (e.classList.contains("disabled")) {
+          e.getElementById(`units${i}`).classList.remove("disabled");
+          return e;
         }
       }
     }
