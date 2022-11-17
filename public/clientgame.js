@@ -158,16 +158,16 @@ export class GameHandler {
     let rToIndex = !attacker ? 99 - data.toIndex : data.toIndex;
     let rFromIndex = !attacker ? 99 - data.fromIndex : data.fromIndex;
     let isWinner = data.winner === this.playerNumber;
-    // only switch if attacker if the attacker actualy won
-    if (!(data.type === "attack" && !isWinner) this.spaces[rToIndex].enemy = this.spaces[rFromIndex].enemy;
-    this.spaces[rFromIndex].enemy = false;
     // move
     if (data.type === "move") {
+      this.spaces[rToIndex].enemy = this.spaces[rFromIndex].enemy
+      this.spaces[rFromIndex].enemy = false;
       setRank(this.spaces[rToIndex], this.spaces[rFromIndex].rank);
       setRank(this.spaces[rFromIndex], null);
       // attack
     } else if (data.type === "attack") {
       if (data.winner !== 0) {
+        this.spaces[rToIndex].enemy = !isWinner;
         if (isWinner) deadUnit = this.addUnit(data.deadRank, true);
         if (attacker && isWinner) setRank(this.spaces[rToIndex], this.spaces[rFromIndex].rank);
         //else if (!attacker && !isWinner) setRank(this.spaces[rToIndex], data.aliveRank);
@@ -179,6 +179,7 @@ export class GameHandler {
         setRank(this.spaces[rToIndex], null);
         setRank(this.spaces[rFromIndex], null);
       }
+      this.spaces[rFromIndex].enemy = false;
       if (data.won) {
         if (attacker) {
           alert("You Win!");
