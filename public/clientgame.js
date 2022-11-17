@@ -62,6 +62,7 @@ export class GameHandler {
     // set spaces onclicks
     for (let i = 0; i < 100; i++) {
       let space = document.getElementById(i);
+      space.enemy = false;
       space.index = i;
       this.spaces[i] = space;
       let lake = i === 42 || i === 43 || i === 46 || i === 47 || i === 52 || i === 53 || i === 56 || i === 57;
@@ -86,7 +87,7 @@ export class GameHandler {
       let key = `units${i}`;
       let unitElement = document.getElementById(key);
       this.units[key] = unitElement;
-      unitElement.enemy = false; 
+      unitElement.enemy = false;
       setRank(unitElement, unitList[i]);
       unitElement.onclick = () => this.unitClicked(key);
       unitElement.style.display = "flex";
