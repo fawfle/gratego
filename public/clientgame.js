@@ -86,7 +86,7 @@ export class GameHandler {
       let key = `units${i}`;
       let unitElement = document.getElementById(key);
       this.units[key] = unitElement;
-      unitElement.enemy = false;
+      unitElement.enemy = false; 
       setRank(unitElement, unitList[i]);
       unitElement.onclick = () => this.unitClicked(key);
       unitElement.style.display = "flex";
@@ -249,9 +249,8 @@ export class GameHandler {
     let id = utils.getObjKey(this.removedUnitIds, rank);
     let unitElement = document.getElementById(id);
     unitElement.style.display = "flex";
+    
     unitElement.style.color = enemy ? "red" : "blue";
-    unitElement.classList.remove(`${enemy ? "unit" : "enemy"}-colorize`);
-    unitElement.classList.add(`${enemy ? "enemy" : "unit"}-colorize`);
     delete this.removedUnitIds[id];
     return unitElement;
   }

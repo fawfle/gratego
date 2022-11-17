@@ -164,8 +164,8 @@ this gets filter
   margin: 0 auto;
   top: 0;
   left: 0;
-  border: none !important;
-  outline: none !important;
+  border: none;
+  outline: none;
 }
 .unknown {
   justify-content: center;
