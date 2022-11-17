@@ -256,9 +256,6 @@ export class GameHandler {
     delete this.removedUnitIds[id];
     return unitElement;
   }
-  getDisabledUnitOfRank(rank) {
-    
-  }
   removeUnit(item) {
     item.style.display = "none";
     this.removedUnitIds[item.id] = item.rank;
@@ -271,6 +268,9 @@ export class GameHandler {
       this.confirmButton.style.display = "none";
       this.deselectAll();
       this.setTurn(this.playerNumber === 1);
+      for (let i = 0; i < 40; i ++) {
+        this.addUnit(unitList[i], true).classList.add("disabled");
+      }
     }
   }
   setTurn(turn) {
