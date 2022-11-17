@@ -19,6 +19,7 @@ http.listen(port, () => console.log(`App listening on port ${port}`));
 io.sockets.on('connection', newConnection);
 function newConnection(socket) {
   console.log(`A User Connected (${socket.id})`);
+  emitPublicRooms();
   
   function connectGame(room) {
     socket.room = room;
@@ -36,7 +37,7 @@ function newConnection(socket) {
   socket.on("newGame", (isPublic) => {
     let room = makeid(6);
     if (isPublic) publicGames[socket.id] = room;
-    updatePublicRooms();
+    emitPublicRooms();
     socket.player = 1;
     newGame(room);
   });
@@ -50,7 +51,7 @@ function newConnection(socket) {
     }
     // delete public rooms (use getobjkey as we have the room name, not the socket id)
     delete publicGames[getObjKey(publicGames, room)];
-    updatePublicRooms();
+    emitPublicRooms();
     socket.player = 2;
     joinGame(room);
     emitToRoom(room, "bothConnected");
@@ -111,10 +112,10 @@ function deleteGame(socket) {
     delete games[socket.room];
   }
   delete publicGames[socket.id];
-  updatePublicRooms();
+  emitPublicRooms();
 }
 
-function updatePublicRooms() {
+function emitPublicRooms() {
   io.emit("updatePublicRooms", publicGames);
 }
 function emitToRoom(room, message) {

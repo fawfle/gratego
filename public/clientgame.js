@@ -249,6 +249,7 @@ export class GameHandler {
     let unitElement = document.getElementById(id);
     unitElement.style.display = "flex";
     unitElement.style.color = enemy ? "red" : "blue";
+    unitElement.
     delete this.removedUnitIds[id];
     return unitElement;
   }
@@ -284,7 +285,7 @@ function setRank(item, rank) {
   item.classList.remove("unknown");
   if (rank) {
     item.innerHTML = rank === -1 ? "?" : rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
-    if (rank !== - 1) item.innerHTML += `<img src='images/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
+    if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
     else item.classList.add("unknown");
   } else item.innerHTML = "";
 }
