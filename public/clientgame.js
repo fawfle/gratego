@@ -56,6 +56,8 @@ export class GameHandler {
     this.deselectAll(true);
   }
   resetBoard() {
+    this.space = {};
+    this.units = {};
     this.removedUnitIds = {};
     // set spaces onclicks
     for (let i = 0; i < 100; i++) {
@@ -84,9 +86,9 @@ export class GameHandler {
       let key = `units${i}`;
       let unitElement = document.getElementById(key);
       this.units[key] = unitElement;
+      unitElement.enemy = false;
       setRank(unitElement, unitList[i]);
       unitElement.onclick = () => this.unitClicked(key);
-      unitElement.style.color = "blue";
       unitElement.style.display = "flex";
     }
   }
