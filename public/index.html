@@ -14,7 +14,7 @@
   </head>
   <body scroll="no" style="overflow: hidden;">
     <div id="menuScreen" class="animate__animated animate__bounceInDown">
-      <h1 style="padding-top: 30px;" class="animate__animated animate__pulse animate__infinite center-within">Online Gratego</h1>
+      <h1 style="padding-top: 30px;" class="animate__animated animate__pulse rotate animate__infinite center-within" id="title">Online Gratego</h1>
       <div style="padding-top: 50px" class="center-within">
         <input id="publicInput" type="checkbox" name="public" checked>Public &nbsp&nbsp<!--</input>!-->
         <button type="submit" class="" id="newGameButton">Create New Game</button>
@@ -27,7 +27,7 @@
         <thead><th class="border" colspan="2">Public Rooms</th></thead>
         <tbody id="publicRooms"></tbody>
       </table>
-      <button style="position: absolute; left: 1vh; bottom: 1vh; font-size: 3vh;" class="center-within" id="instructionButton">How To Play</button>
+      <button style="position: fixed; left: 1vh; bottom: -67vh; font-size: 3vh;" id="instructionButton">How To Play</button>
     </div>
     <div style="display: none;" id="instructionScreen">
       <img class="center-absolute" style="height:100vmin; width:100vmin" src="/assets/strategorules.png">

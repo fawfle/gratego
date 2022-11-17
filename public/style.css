@@ -11,6 +11,18 @@ body {
   background-attachment: fixed;
   color: var(--secondary-color);
 }
+.rotate {
+  animation: rotate 2s linear infinite;
+}
+@keyframes rotate {
+  0% {
+    -o-transform: rotate(0deg);
+  }
+  100% {
+    -o-transform: rotate(360deg);
+  }
+
+}
 
 .center-within {
   justify-content: center;
