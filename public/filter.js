@@ -273,7 +273,7 @@ class Solver {
     function fmt(idx, multiplier = 1) {
       return Math.round(filters[idx] * multiplier);
     }
-    return `filter: invert(${fmt(0)}%) sepia(${fmt(1)}%) saturate(${fmt(2)}%) hue-rotate(${fmt(3, 3.6)}deg) brightness(${fmt(4)}%) contrast(${fmt(5)}%);`;
+    return `invert(${fmt(0)}%) sepia(${fmt(1)}%) saturate(${fmt(2)}%) hue-rotate(${fmt(3, 3.6)}deg) brightness(${fmt(4)}%) contrast(${fmt(5)}%)`;
   }
 }
 
@@ -294,8 +294,8 @@ function hexToRgb(hex) {
     : null;
 }
 
-export function getFilter(hexcode) {
-  const rgb = hexToRgb(hexcode);
+export function getFilter(hexCode) {
+  const rgb = hexToRgb(hexCode);
   const color = new Color(rgb[0], rgb[1], rgb[2]);
   const solver = new Solver(color);
   return solver.solve().filter;
