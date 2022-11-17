@@ -250,9 +250,8 @@ export class GameHandler {
     let unitElement = document.getElementById(id);
     unitElement.style.display = "flex";
     // pretty much setrank stuff
-    unitElement.style.color = enemy ? "red" : "blue";
-    unitElement.innerHTML = rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
-    unitElement += `<img src='/assets/piece${rank}.png' class='fill-image ${enemy ? "enemy" : "unit"}-colorize'></img>`;
+    unitElement.enemy = enemy;
+    setRank(unitElement, rank);
     delete this.removedUnitIds[id];
     return unitElement;
   }
