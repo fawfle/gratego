@@ -6,21 +6,12 @@
   --player-filter: invert(7%) sepia(100%) saturate(7414%) hue-rotate(248deg) brightness(104%) contrast(142%);
   --enemy-filter: invert(15%) sepia(100%) saturate(7445%) hue-rotate(4deg) brightness(111%) contrast(115%);
 }
+@keyframe 
 
 body {
-  background: linear-gradient(45deg, rgb(34, 139, 34) 0%, rgb(44, 189, 54) 33%, rgba(34, 139, 34) 66%, rgb(44, 189, 54) 100%);
-  animation: gradient 25s linear infinite;
+  background: radial-gradient(circle, rgb(0,138,0) 95%, rgb(0,118,0) 100%);
   background-attachment: fixed;
-  background-size: 200% 200%;
   color: var(--secondary-color);
-}
-@keyframes gradient {
-   0% {
-        background-position: 100% 0%
-    }
-    100% {
-        background-position: 100% 100%
-    }
 }
 
 .center-within {
