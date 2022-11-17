@@ -1,5 +1,8 @@
 import * as utils from "./clientutils.js";
-import { PLAYER_COLOR, ENEMY_COLOR } from "./constants.js";
+// constants
+let PLAYER_COLOR = "blue";
+let ENEMY_COLOR = "red";
+
 // look up table for what units you have
 let unitList = [12, 11, 11, 11, 11, 11, 11, 10, 9, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1];
 
@@ -77,9 +80,9 @@ export class GameHandler {
       if (i < 40) {
         space.enemy = true;
         setRank(space, -1);
-        space.style.color = "red";
+        space.style.color = ENEMY_COLOR;
       } else {
-        if (59 < i < 100) space.style.color = PLAY;
+        if (59 < i < 100) space.style.color = PLAYER_COLOR;
         setRank(space, null);
       }
     }
@@ -303,7 +306,7 @@ function setRank(item, rank) {
   item.rank = rank;
   item.classList.remove("unknown");
   if (rank) {
-    item.style.color = item.enemy ? "red" : "blue";
+    item.style.color = item.enemy ? ENEMY_COLOR : PLAYER_COLOR;
     item.innerHTML = rank === -1 ? "?" : rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
     if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
     else item.classList.add("unknown");
