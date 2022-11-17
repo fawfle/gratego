@@ -3,7 +3,7 @@ import * as clientgame from "./clientgame.js";
 // ignore
 const socket = io();
 
-document.getElementById("title").style.setProperty('--animate-duration', '2s');
+//document.getElementById("title").style.setProperty('--animate-duration', '2s');
 
 const gameScreen = document.getElementById("gameScreen");
 const menuScreen = document.getElementById("menuScreen");
@@ -93,7 +93,6 @@ function setActive(object, active) {
 
 function toggleInstructions(active) {
   instructionScreen.style.display = active ? "block" : "none";
-  menuScreen.style.display = active ? "none" : "block";
 }
 document.getElementById("backButton").onclick = () => toggleInstructions(false);
 document.getElementById("instructionButton").onclick = () => toggleInstructions(true);
