@@ -12,7 +12,7 @@
     <script src="/socket.io/socket.io.js"></script>
     <script type="module" src="index.js"></script>
   </head>
-  <body scroll="no" class="background" style="overflow: hidden;">
+  <body scroll="no" style="overflow: hidden;">
     <div id="menuScreen" class="slide_in_top">
       <h1 style="padding-top: 30px;" class="animate__animated animate__pulse animate__infinite center-within" id="title">Online Gratego</h1>
       <div style="padding-top: 50px" class="center-within">
@@ -30,9 +30,9 @@
     </div>
     
     <button style="position: fixed; left: 1vh; bottom: 1vh; font-size: 3vh;" id="instructionButton">How To Play</button>
-    <div style="display: none;" class="background" id="instructionScreen">
+    <div style="display: none;" class="animate__animated animate__fadeIn" id="instructionScreen">
       <img class="center-absolute" style="height:100vmin; width:100vmin" src="/assets/strategorules.png">
-      <button style="font-size: 3vh;" id="backButton">Back</button>
+      <button style="font-size: 3vh; position: fixed; top: 1vh; left: 1vh;" id="backButton">Back</button>
     </div>
 
     <div id="gameScreen" class="display-none">

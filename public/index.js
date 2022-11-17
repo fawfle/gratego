@@ -92,7 +92,15 @@ function setActive(object, active) {
 }
 
 function toggleInstructions(active) {
-  instructionScreen.style.display = active ? "block" : "none";
+  if (active) setActive(instructionScreen, true);
+  else instructionScreen.classList.add("animate__fadeOut");
 }
+instructionScreen.addEventListener("animationend", () => {
+  if (instructionScreen.classList.contains("animate__fadeOut")) {
+    instructionScreen.classList.remove("animate__fadeOut")
+    instructionScreen.style.display = "none";
+  }
+});
+
 document.getElementById("backButton").onclick = () => toggleInstructions(false);
 document.getElementById("instructionButton").onclick = () => toggleInstructions(true);
