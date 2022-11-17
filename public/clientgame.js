@@ -1,13 +1,13 @@
 import * as utils from "./clientutils.js";
 import { getFilter } from "./filter.js";
-// constants
+
+const r = document.querySelector(':root');
 let PLAYER_COLOR = "blue";
 let ENEMY_COLOR = "red";
-let styleSheet = new utils.CssManipulator("style");
-//pageSheet.change('.some_selector', 'property-name', 'value_for_the_property');
-styleSheet.change(".enemy-colorize", "filter", getFilter("#FF0000"))
-styleSheet.change(".enemy-colorize", "filter", getFilter("#FF0000"))
-
+r.style.setProperty("--player-color", PLAYER_COLOR);
+r.style.setProperty("--enemy-color", ENEMY_COLOR);
+r.style.setProperty("--player-filter", "blur(5px);");
+r.style.setProperty("--enemy-filter", "blur(5px);");
 
 // look up table for what units you have
 let unitList = [12, 11, 11, 11, 11, 11, 11, 10, 9, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1];

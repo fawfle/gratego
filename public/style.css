@@ -2,6 +2,10 @@
 :root {
   --primary-color: green;
   --secondary-color: white;
+  --player-color: blue;
+  --enemy-color: red;
+  --player-filter: invert(7%) sepia(100%) saturate(7414%) hue-rotate(248deg) brightness(104%) contrast(142%);
+  --enemy-filter: invert(15%) sepia(100%) saturate(7445%) hue-rotate(4deg) brightness(111%) contrast(115%);
 }
 
 body {
@@ -152,10 +156,10 @@ https://codepen.io/sosuke/pen/Pjoqqp
 this gets filter
 */
 .unit-colorize {
-  filter: invert(7%) sepia(100%) saturate(7414%) hue-rotate(248deg) brightness(104%) contrast(142%);
+  filter: var(--player-filter);
 }
 .enemy-colorize {
-  filter: invert(15%) sepia(100%) saturate(7445%) hue-rotate(4deg) brightness(111%) contrast(115%);
+  filter: var(--enemy-filter);
 }
 .fill-image {
   position: absolute;
