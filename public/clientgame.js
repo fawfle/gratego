@@ -256,6 +256,9 @@ export class GameHandler {
     delete this.removedUnitIds[id];
     return unitElement;
   }
+  getDisabledUnitOfRank(rank) {
+    
+  }
   removeUnit(item) {
     item.style.display = "none";
     this.removedUnitIds[item.id] = item.rank;
