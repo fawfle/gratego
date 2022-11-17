@@ -91,6 +91,7 @@ export class GameHandler {
       setRank(unitElement, unitList[i]);
       unitElement.onclick = () => this.unitClicked(key);
       unitElement.style.display = "flex";
+      unitElement.classList.remove("disabled");
     }
   }
   hardReset() {
@@ -171,14 +172,14 @@ export class GameHandler {
     } else if (data.type === "attack") {
       if (data.winner !== 0) {
         this.spaces[rToIndex].enemy = !isWinner;
-        if (isWinner) deadUnit = this.addUnit(data.deadRank, true);
+        if (isWinner) deadUnit = this.setUnitActive(data.deadRank);
         if (attacker && isWinner) setRank(this.spaces[rToIndex], this.spaces[rFromIndex].rank);
         //else if (!attacker && !isWinner) setRank(this.spaces[rToIndex], data.aliveRank);
         else setRank(this.spaces[rToIndex], data.aliveRank);
         setRank(this.spaces[rFromIndex], null);
       } else {
         // tie
-        deadUnit = this.addUnit(data.deadRank, true);
+        deadUnit = this.setUnitActive(data.deadRank);
         setRank(this.spaces[rToIndex], null);
         setRank(this.spaces[rFromIndex], null);
       }
@@ -255,6 +256,16 @@ export class GameHandler {
     setRank(unitElement, rank);
     delete this.removedUnitIds[id];
     return unitElement;
+  }
+  setUnitActive(rank) {
+    for (let i = 0; i < 40; i++) {
+      if (unitList[i] = rank) {
+        if (document.getElementById(`units${i}`).classList.contains("disabled")) {
+          document.getElementById(`units${i}`).classList.remove("disabled");
+          return;
+        }
+      }
+    }
   }
   removeUnit(item) {
     item.style.display = "none";
