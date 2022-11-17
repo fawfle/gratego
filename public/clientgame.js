@@ -4,8 +4,6 @@ import { getFilter } from "./filter.js";
 const r = document.querySelector(':root');
 let PLAYER_COLOR = "rgb(0,0,240)";
 let ENEMY_COLOR = "rgb(240, 0, 0)";
-let BACKGROUND_COLOR = "rgb(34,139,34)"
-r.style.setProperty("--background-color", BACKGROUND_COLOR);
 updateCSS(PLAYER_COLOR, ENEMY_COLOR);
 
 // look up table for what units you have

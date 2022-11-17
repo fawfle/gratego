@@ -1,6 +1,5 @@
 /* idk if border or outline is better*/
 :root {
-  --background-color: green;
   --secondary-color: white;
   --player-color: blue;
   --enemy-color: red;
@@ -9,7 +8,8 @@
 }
 
 body {
-  background-color: var(--background-color);
+  background: linear-gradient(#4F7942, #228B22);
+  background-attachment: fixed;
   color: var(--secondary-color);
 }
 .center-within {
