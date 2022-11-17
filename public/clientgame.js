@@ -157,8 +157,9 @@ export class GameHandler {
     let attacker = data.playerNumber === this.playerNumber;
     let rToIndex = !attacker ? 99 - data.toIndex : data.toIndex;
     let rFromIndex = !attacker ? 99 - data.fromIndex : data.fromIndex;
+    let isWinner = data.winner === this.playerNumber;
     // only switch if attacker if the attacker actualy won
-    if (!(data.type === "attack" && data.playerNumber !== data.winner)) this.spaces[rToIndex].enemy = this.spaces[rFromIndex].enemy;
+    if (!(data.type === "attack" && !isWinner) this.spaces[rToIndex].enemy = this.spaces[rFromIndex].enemy;
     this.spaces[rFromIndex].enemy = false;
     // move
     if (data.type === "move") {
@@ -167,13 +168,10 @@ export class GameHandler {
       // attack
     } else if (data.type === "attack") {
       if (data.winner !== 0) {
-        let isWinner = data.winner === this.playerNumber;
         if (isWinner) deadUnit = this.addUnit(data.deadRank, true);
         if (attacker && isWinner) setRank(this.spaces[rToIndex], this.spaces[rFromIndex].rank);
         //else if (!attacker && !isWinner) setRank(this.spaces[rToIndex], data.aliveRank);
         else setRank(this.spaces[rToIndex], data.aliveRank);
-        // if not attacking and winning just dont move piece
-        // if attacking and not winning just dont move piece
         setRank(this.spaces[rFromIndex], null);
       } else {
         // tie
@@ -249,7 +247,8 @@ export class GameHandler {
     let unitElement = document.getElementById(id);
     unitElement.style.display = "flex";
     unitElement.style.color = enemy ? "red" : "blue";
-    unitElement.
+    unitElement.classList.remove(`${enemy ? "unit" : "enemy"}-colorize`);
+    unitElement.classList.add(`${enemy ? "enemy" : "unit"}-colorize`);
     delete this.removedUnitIds[id];
     return unitElement;
   }
@@ -284,6 +283,7 @@ function setRank(item, rank) {
   item.rank = rank;
   item.classList.remove("unknown");
   if (rank) {
+    item.style.color = item.enemy ? "red" : "blue";
     item.innerHTML = rank === -1 ? "?" : rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
     if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
     else item.classList.add("unknown");
