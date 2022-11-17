@@ -262,7 +262,7 @@ export class GameHandler {
       if (unitList[i] === rank) {
         let e = document.getElementById(`units${i}`);
         if (e.classList.contains("disabled")) {
-          e.getElementById(`units${i}`).classList.remove("disabled");
+          e.classList.remove("disabled");
           return e;
         }
       }
