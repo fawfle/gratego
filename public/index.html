@@ -5,15 +5,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link title="style" rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
     <title>Online Gratego</title>
     
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="/socket.io/socket.io.js"></script>
     <script type="module" src="index.js"></script>
   </head>
   <body scroll="no" style="overflow: hidden;">
-    <div id="menuScreen" class="">
-      <h1 style="padding-top: 30px;" class="center-within">Online Gratego</h1>
+    <div id="menuScreen" class="animate__animated animate__bounceInDown">
+      <h1 style="padding-top: 30px;" class="animate__animated animate__pulse animate__infinite center-within">Online Gratego</h1>
       <div style="padding-top: 50px" class="center-within">
         <input id="publicInput" type="checkbox" name="public" checked>Public &nbsp&nbsp<!--</input>!-->
         <button type="submit" class="" id="newGameButton">Create New Game</button>
