@@ -1,12 +1,12 @@
 import * as utils from "./clientutils.js";
-import { getFilter } from "./filter.js";
+import { getFilterRgb, getFilterHex } from "./filter.js";
 
 const r = document.querySelector(':root');
-let PLAYER_COLOR = "blue";
-let ENEMY_COLOR = "red";
-r.style.setProperty("--player-color", PLAYER_COLOR);
-r.style.setProperty("--enemy-color", ENEMY_COLOR);
-r.style.setProperty("--player-filter", getFilter("#00FFFF"));
+let PLAYER_COLOR = "rgb(0, 0, 255)";
+let ENEMY_COLOR = "rgb(255, 0, 0)";
+let BACKGROUND_COLOR = "rgb(46, 139, 87)"
+r.style.setProperty("--background-color", BACKGROUND_COLOR);
+updateCSS(PLAYER_COLOR, ENEMY_COLOR, getFilterRgb);
 
 // look up table for what units you have
 let unitList = [12, 11, 11, 11, 11, 11, 11, 10, 9, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1];
@@ -316,4 +316,11 @@ function setRank(item, rank) {
     if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
     else item.classList.add("unknown");
   } else item.innerHTML = "";
+}
+
+function updateCSS(player, enemy, filter) {
+  r.style.setProperty("--player-color", player);
+  r.style.setProperty("--enemy-color", enemy);
+  r.style.setProperty("--player-filter", filter(player));
+  r.style.setProperty("--enemy-filter", filter(enemy));
 }

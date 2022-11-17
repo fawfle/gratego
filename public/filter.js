@@ -294,10 +294,16 @@ function hexToRgb(hex) {
     : null;
 }
 
-export function getFilter(hexCode) {
+export function getFilterHex(hexCode) {
   const rgb = hexToRgb(hexCode);
   const color = new Color(rgb[0], rgb[1], rgb[2]);
   const solver = new Solver(color);
   return solver.solve().filter;
   // result.filter
+}
+export function getFilterRgb(_rgb) {
+  const rgb = _rgb.replace(/[^\d,]/g, '').split(',');
+  const color = new Color(rgb[0], rgb[1], rgb[2]);
+  const solver = new Solver(color);
+  return solver.solve().filter;
 }
