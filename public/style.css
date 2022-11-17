@@ -8,19 +8,18 @@
 }
 
 body {
-  background: linear-gradient(-45deg, rgb(34, 139, 34), rgb(255, 255, 255));
-  animation: gradient 5s ease infinite;
+  background: linear-gradient(45deg, rgb(34, 139, 34) 0%, rgb(44, 189, 54) 33%, rgba(34, 139, 34) 66%, rgb(44, 189, 54) 100%);
+  animation: gradient 25s linear infinite;
   background-attachment: fixed;
-  background-size: 400% 400%;
+  background-size: 200% 200%;
   color: var(--secondary-color);
 }
 @keyframes gradient {
-    0% {
-        background-position: 0% 0%;
+   0% {
+        background-position: 100% 0%
     }
- 
     100% {
-        background-position: 200% 200%;
+        background-position: 100% 100%
     }
 }
 
