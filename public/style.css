@@ -12,6 +12,17 @@ body {
   color: var(--secondary-color);
 }
 
+.slide_in_bottom {
+  animation: slide_in_bottom 1s ease-out;
+}
+@keyframes slide_in_bottom {
+  0% {
+    transform: translate(0%, 100%);
+  }
+  100 % {
+    /*transform: translate(0%, 100%);*/
+  }
+}/*
 .slide_in_top {
   animation: slide_in_top 1s ease-out;
 }
@@ -22,7 +33,7 @@ body {
   100 % {
     transform: translate(0%, 100%);
   }
-}
+}*/
 
 .center-within {
   justify-content: center;
@@ -200,4 +211,5 @@ this gets filter
   height: 100%;
   top: 0;
   left: 0;
+  z-index: 50;
 }

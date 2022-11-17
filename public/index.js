@@ -33,7 +33,6 @@ function reset() {
   setActive(gameScreen, false);
   console.log(game.state);
   if (!(game.state === "setup" || game.state === "waiting")) game.hardReset();
-  toggleInstructions(false);
 }
 
 function joinGame(room) {
@@ -95,12 +94,21 @@ function toggleInstructions(active) {
   if (active) setActive(instructionScreen, true);
   else instructionScreen.classList.add("animate__fadeOut");
 }
-instructionScreen.addEventListener("animationend", () => {
-  if (instructionScreen.classList.contains("animate__fadeOut")) {
-    instructionScreen.classList.remove("animate__fadeOut")
-    instructionScreen.style.display = "none";
-  }
-});
 
 document.getElementById("backButton").onclick = () => toggleInstructions(false);
 document.getElementById("instructionButton").onclick = () => toggleInstructions(true);
+
+
+// animation listeners ------
+// add listener to fade out
+instructionScreen.addEventListener("animationend", () => {
+  if (instructionScreen.classList.contains("animate__fadeOut")) {
+    instructionScreen.classList.remove("animate__fadeOut");
+    instructionScreen.style.display = "none";
+  }
+});
+// remove initial slide, add new
+menuScreen.addEventListener("animationend", () => {
+  menuScreen.classList.remove("slide_in_bottom");
+  menuScreen.classList.add("slide_in_top");
+});
