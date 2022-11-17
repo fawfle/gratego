@@ -1,4 +1,5 @@
 import * as utils from "./clientutils.js";
+import { PLAYER_COLOR, ENEMY_COLOR } from "./constants.js";
 // look up table for what units you have
 let unitList = [12, 11, 11, 11, 11, 11, 11, 10, 9, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1];
 
@@ -78,7 +79,7 @@ export class GameHandler {
         setRank(space, -1);
         space.style.color = "red";
       } else {
-        if (59 < i < 100) space.style.color = "blue";
+        if (59 < i < 100) space.style.color = PLAY;
         setRank(space, null);
       }
     }
