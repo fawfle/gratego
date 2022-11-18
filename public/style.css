@@ -19,21 +19,15 @@ body {
   0% {
     transform: translate(0%, 100%);
   }
-  100 % {
-    /*transform: translate(0%, 100%);*/
-  }
-}/*
+}
 .slide_in_top {
   animation: slide_in_top 1s ease-out;
 }
 @keyframes slide_in_top {
   0% {
-    transform: translate(0%, 100%);
+    transform: translate(0%, -200%);
   }
-  100 % {
-    transform: translate(0%, 100%);
-  }
-}*/
+}
 
 .center-within {
   justify-content: center;

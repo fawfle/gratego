@@ -109,6 +109,10 @@ instructionScreen.addEventListener("animationend", () => {
 });
 // remove initial slide, add new
 menuScreen.addEventListener("animationend", () => {
-  menuScreen.classList.remove("slide_in_bottom");
-  menuScreen.classList.add("slide_in_top");
+  const intro = menuScreen.classList.contains("slide_in_bottom");
+  if (intro) {
+    menuScreen.classList.remove("slide_in_bottom");
+    menuScreen.s
+    menuScreen.classList.add("slide_in_top");
+  } 
 });
