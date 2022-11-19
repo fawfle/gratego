@@ -14,8 +14,8 @@
   </head>
   <body scroll="no" style="overflow: hidden;">
     <div id="menuScreen" class="menu_slide">
-      <h1 style="padding-top: 30px;" class="animate__animated animate__pulse animate__infinite center-within" id="title">Online Gratego</h1>
-      <div style="padding-top: 50px" class="center-within">
+      <h1 style="padding-top: 30px; font-size: 50px;" class="animate__animated animate__pulse animate__infinite center-within" id="title">Online Gratego</h1>
+      <div style="padding-top: 30px" class="center-within">
         <input id="publicInput" type="checkbox" name="public" checked>Public &nbsp&nbsp<!--</input>!-->
         <button type="submit" class="" id="newGameButton">Create New Game</button>
       </div>
@@ -35,7 +35,7 @@
       <button style="font-size: 3vh; position: fixed; top: 1vh; left: 1vh;" id="backButton">Back</button>
     </div>
 
-    <div id="gameScreen" class="slide_in_bottom display-none">
+    <div id="gameScreen" class="slide_in_bottom" style="display: none;">
       <div style="font-size: 3vh">Your game code is: <span id="gameCodeDisplay"></span></div>
       <div style="font-size: 4vh;" id="turnText"></div>
       <div class="uninteractable grid-container center-absolute">
@@ -43,7 +43,7 @@
         <div id="board" class="uninteractable grid"></div>
       </div>
       <div style="top: 99%; left: calc(100% - 2vh)" class="uninteractable grid-container right-absolute">
-        <div style="grid-template-columns: repeat(5, 9.2vh); grid-template-rows: repeat(8, 9.2vh);" id="units" class="uninteractable grid"></div>
+        <div style="grid-template-columns: repeat(5, var(--grid-size)); grid-template-rows: repeat(8, var(--grid-size));" id="units" class="uninteractable grid"></div>
       </div>
       <button style="font-size: 3vh; margin-top: 5px;" type="submit" class="display-none" id="cancelButton">Cancel</button>
       <button style="font-size: 3vh; margin-top: 5px;" type="submit" class="display-none" id="confirmBoard">Confirm Layout (<span id="confirmed">0</span>/2)</button>

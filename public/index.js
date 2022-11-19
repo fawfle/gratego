@@ -3,7 +3,7 @@ import * as clientgame from "./clientgame.js";
 // ignore
 const socket = io();
 
-//document.getElementById("title").style.setProperty('--animate-duration', '2s');
+document.getElementById("title").style.setProperty('--animate-duration', '2s');
 
 const gameScreen = document.getElementById("gameScreen");
 const menuScreen = document.getElementById("menuScreen");
