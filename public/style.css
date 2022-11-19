@@ -14,7 +14,7 @@ body {
 }
 
 .menu_slide {
-  animation: menu_slide 1s ease-out;
+  animation: menu_slide 0.8s ease-out;
 }
 @keyframes menu_slide {
   0% {
@@ -25,7 +25,7 @@ body {
   }
 }
 .slide_in_bottom {
-  animation: slide_in_bottom 0.8s ease-out;
+  animation: slide_in_bottom 0.6s ease-out;
 }
 @keyframes slide_in_bottom {
   0% {
@@ -36,7 +36,7 @@ body {
   }
 }
 .slide_in_right {
-  animation: slide_in_right 0.8s ease-out;
+  animation: slide_in_right 0.6s ease-out;
 }
 @keyframes slide_in_right {
   0% {

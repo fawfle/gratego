@@ -3,8 +3,6 @@ import * as clientgame from "./clientgame.js";
 // ignore
 const socket = io();
 
-document.getElementById("title").style.setProperty('--animate-duration', '2s');
-
 const gameScreen = document.getElementById("gameScreen");
 const menuScreen = document.getElementById("menuScreen");
 const newGameBtn = document.getElementById("newGameButton");
@@ -97,6 +95,9 @@ function toggleInstructions(active) {
 
 document.getElementById("backButton").onclick = () => toggleInstructions(false);
 document.getElementById("instructionButton").onclick = () => toggleInstructions(true);
+
+document.getElementById("title").style.setProperty('--animate-duration', '2s');
+instructionScreen.style.setProperty("--animate-duration", "0.5s");
 
 
 // animation listeners ------
