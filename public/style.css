@@ -3,7 +3,7 @@
   --secondary-color: white;
   --player-color: blue;
   --enemy-color: red;
-  --grid-size: 19.2vh;
+  --grid-size: 9.2vh;
   --player-filter: invert(7%) sepia(100%) saturate(7414%) hue-rotate(248deg) brightness(104%) contrast(142%);
   --enemy-filter: invert(15%) sepia(100%) saturate(7445%) hue-rotate(4deg) brightness(111%) contrast(115%);
 }
@@ -25,14 +25,25 @@ body {
   }
 }
 .slide_in_bottom {
-  animation: slide_in_bottom 1s ease-out;
+  animation: slide_in_bottom 0.8s ease-out;
 }
 @keyframes slide_in_bottom {
   0% {
-    transform: translate(50%, 50%);
+    transform: translate(-50%, -100%);
   }
   100% {
-    transform: translate(0%, 0%);
+    transform: translate(-50%, -50%);
+  }
+}
+.slide_in_right {
+  animation: slide_in_right 0.8s ease-out;
+}
+@keyframes slide_in_right {
+  0% {
+    transform: translate(-50%, -100%);
+  }
+  100% {
+    transform: translate(-50%, -50%);
   }
 }
 
