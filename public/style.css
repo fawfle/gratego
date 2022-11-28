@@ -228,5 +228,7 @@ this gets filter
   border: 0px;
 }
 #gameCodeInput:focus {
-  border: 0px;
+  outline: 2px solid black;
+  z-index: 4;
+  border-radius: 2px;
 }
