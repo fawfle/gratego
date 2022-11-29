@@ -90,6 +90,10 @@ function newConnection(socket) {
     deleteGame(socket);
     console.log(`A user Disconnected (${socket.id})`);
   });
+  
+  socket.on("messageChat", (sender, message) => {
+    socket.to(socket.room).broadcast("messageChat", sender, message);
+  })
 }
 
 ////////////
@@ -104,6 +108,9 @@ function searchRoomId(roomId_, array_) {
     }
   }
 }
+
+
+
 
 function deleteGame(socket) {
   console.log(`game deleted (${socket.room})`);
