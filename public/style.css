@@ -300,3 +300,10 @@ input {
   color: white;
   opacity: 1; /* Firefox */
 }
+
+name-input {
+  width: 80%;
+}
+name-input:focus {
+  width: 90%;
+}

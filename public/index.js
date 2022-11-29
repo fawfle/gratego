@@ -50,7 +50,7 @@ socket.on("move", (data) => {
 });
 socket.on("updateConfirmed", (confirmedPlayers) => {
   game.updateConfirmed(confirmedPlayers);
-  addToChat(confirmedPlayers + " players confirmed");
+  if (confirmedPlayers !== 0) addToChat("layout confirmed");
 })
 
 socket.on("bothConnected", () => {
