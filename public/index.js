@@ -118,6 +118,11 @@ const chatBox = document.getElementById("chatBox");
 const chatForm = document.getElementById("chatInputForm");
 const chatInput = document.getElementById("chatInput");
 
+const changeNameButton = document.getElementById("changeNameButton")
+changeNameButton.onclick = () => {
+  p
+}
+
 chatForm.onsubmit = (e) => {
   e.preventDefault();
   const message = chatInput.value;
