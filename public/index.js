@@ -103,12 +103,16 @@ instructionScreen.style.setProperty("--animate-duration", "0.5s");
 
 // animation listeners ------
 // add listener to fade out
-instructionScreen.addEventListener("animationend", () => {
-  if (instructionScreen.classList.contains("animate__fadeOut")) {
-    instructionScreen.classList.remove("animate__fadeOut");
-    instructionScreen.style.display = "none";
+addFadeListener(instructionScreen);
+
+function addFadeListener(element) {
+  element.addEventListener("animationend", () => {
+  if (element.classList.contains("animate__fadeOut")) {
+    element.classList.remove("animate__fadeOut");
+    element.style.display = "none";
   }
 });
+}
 
 let username = "";
 
@@ -118,8 +122,12 @@ const chatBox = document.getElementById("chatBox");
 const chatForm = document.getElementById("chatInputForm");
 const chatInput = document.getElementById("chatInput");
 
+const changeButtonWindow = document.getElementById("changeButtonWindow");
 const changeNameButton = document.getElementById("changeNameButton")
-changeNameButton.onclick = () => enable
+
+changeNameButton.onclick = () => setActive(changeButtonWindow, true);
+
+addFadeListener(changeButtonWindow);
 
 chatForm.onsubmit = (e) => {
   e.preventDefault();
