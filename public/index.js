@@ -110,6 +110,8 @@ instructionScreen.addEventListener("animationend", () => {
   }
 });
 
+let username = "Opponent";
+
 // ---------- Chat ----------
 const chatWrapper = document.getElementById("chatBoxWrapper");
 const chatBox = document.getElementById("chatBox");
@@ -122,7 +124,8 @@ chatForm.onsubmit = (e) => {
   chatInput.value = "";
   if (message === "") return;
   addMessageToChat("You", message);
-  broadcastMessageToChat(socket.id, message);
+  chatInput.blur();
+  broadcastMessageToChat(username, message);
 };
 
 function clearChat() {
