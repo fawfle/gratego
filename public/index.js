@@ -122,6 +122,10 @@ chatForm.onsubmit = (e) => {
   if (input !== "") addToChat("You", input);
 };
 
+function EmitToChat() {
+  
+}
+
 function addToChat(sender, message) {
   chatBox.innerHTML += `<div class='chat-content'>${sender}:&nbsp;${message}</div>`;
   chatWrapper.scrollTop = chatWrapper.scrollHeight;
