@@ -236,7 +236,7 @@ this gets filter
 /* chat */
 
 .chat-wrapper {
-  position: absolute;
+  position: fixed;
   width: 20%;
   height: 50%;
   bottom: 15%;
@@ -245,15 +245,14 @@ this gets filter
   width: 100%;
   height: 100%;
   padding: 2px;
-  outline: 4px solid black;
+  outline: 0.5vh solid black;
   resize: none;
   overflow-y: scroll;
   display: flex;
   flex-direction: column-reverse;
 }
 .chat-content {
-  width: 96%;
-  padding: 2%;
+  width: 100%;
   background-color: rgba(200, 200, 200, 0.2);
   overflow-wrap: break-word;
 }
@@ -265,14 +264,16 @@ this gets filter
   padding: 2px;
   width: 100%;
   height: 10%;
-  outline: 4px solid rgb(220, 220, 220);
+  outline: 0.5vh solid rgb(255, 255, 255);
   transition: all 0.1s ease-in-out;
   border: none;
   color: white;
   background-color: transparent;
+  opacity: 0.8;
 }
 .chat-input:focus {
-  outline: 4px solid rgb(255, 255, 255);
+  outline: 0.5vh solid rgb(255, 255, 255);
+  opacity: 1;
 }
 
 input {
@@ -280,4 +281,9 @@ input {
   box-shadow: none !important;
   padding: 0;
   margin: 0;
+}
+
+.chat-input::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+  color: white;
+  opacity: 1; /* Firefox */
 }
