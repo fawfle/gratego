@@ -302,6 +302,7 @@ input {
 }
 
 name-input {
+  position: fixed;
   width: 80%;
 }
 name-input:focus {
