@@ -123,9 +123,11 @@ const chatForm = document.getElementById("chatInputForm");
 const chatInput = document.getElementById("chatInput");
 
 const changeNameScreen = document.getElementById("changeNameScreen");
-const changeNameButton = document.getElementById("changeNameButton")
+const changeNameButton = document.getElementById("changeNameButton");
+const cancelNameChange = document.getElementById("cancelName");
 
 changeNameButton.onclick = () => fadeActive(changeNameScreen, true);
+cancelName.onclick = () => fadeActive(changeNameScreen, false);
 
 addFadeListener(changeNameScreen);
 
