@@ -89,13 +89,13 @@ function setActive(object, active) {
   object.style.display = active ? "block" : "none";
 }
 
-function toggleInstructions(active) {
-  if (active) setActive(instructionScreen, true);
-  else instructionScreen.classList.add("animate__fadeOut");
+function fadeActive(element, active) {
+  if (active) setActive(element, true);
+  else element.classList.add("animate__fadeOut");
 }
 
-document.getElementById("backButton").onclick = () => toggleInstructions(false);
-document.getElementById("instructionButton").onclick = () => toggleInstructions(true);
+document.getElementById("backButton").onclick = () => fadeActive(instructionScreen, false);
+document.getElementById("instructionButton").onclick = () => fadeActive(instructionScreen, true);
 
 document.getElementById("title").style.setProperty('--animate-duration', '2s');
 instructionScreen.style.setProperty("--animate-duration", "0.5s");
@@ -122,12 +122,12 @@ const chatBox = document.getElementById("chatBox");
 const chatForm = document.getElementById("chatInputForm");
 const chatInput = document.getElementById("chatInput");
 
-const changeButtonWindow = document.getElementById("changeButtonWindow");
+const changeNameScreen = document.getElementById("changeNameScreen");
 const changeNameButton = document.getElementById("changeNameButton")
 
-changeNameButton.onclick = () => setActive(changeButtonWindow, true);
+changeNameButton.onclick = () => fadeActive(instructionScreen, true);
 
-addFadeListener(changeButtonWindow);
+addFadeListener(changeNameScreen);
 
 chatForm.onsubmit = (e) => {
   e.preventDefault();
