@@ -92,7 +92,8 @@ function newConnection(socket) {
   });
   
   socket.on("messageChat", (sender, message) => {
-    socket.to(socket.room).broadcast("messageChat", sender, message);
+    console.log(sender, message)
+    socket.to(socket.room).emit("messageChat", sender, message);
   })
 }
 

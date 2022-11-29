@@ -120,23 +120,25 @@ chatForm.onsubmit = (e) => {
   const message = chatInput.value;
   chatInput.value = "";
   if (message === "") return;
-  messageChat("You", message);
+  addMessageToChat("You", message);
   broadcastToChat(socket.id, message);
 };
 
 function broadcastToChat(sender, message) {
-  socket.to(socket.room).broadcast("messageChat", sender, message);
+  socket.emit("messageChat", sender, message)
 }
 
-function messageChat(sender, message) {
+function addMessageToChat(sender, message) {
   addToChat(`${sender}:&nbsp;${message}`);
 }
 
 function addToChat(message) {
-  chatBox.innerHTML += `<div class='chat-content'>${message}</div>`;
+  const e = document.createElement("div");
+  chatBox.appendChild(e);
+  e.innerText = message;
   chatWrapper.scrollTop = chatWrapper.scrollHeight;
 }
 
 socket.on("messageChat", (sender, message) => {
-  messageChat(sender, message);
+  addMessageToChat(sender, message);
 })
