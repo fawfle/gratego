@@ -212,7 +212,7 @@ this gets filter
   padding-left: 0vh !important;
   font-size: 5vh !important;
 }
-#instructionScreen {
+.overlay-screen {
   position: absolute;
   background: rgba(0, 0, 0, 0.5);
   background-attachment: fixed;

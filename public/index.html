@@ -31,12 +31,14 @@
     </div>
     
     <button style="position: fixed; left: 1vh; bottom: 1vh; font-size: 3vh;" id="instructionButton">How To Play</button>
-    <div style="display: none;" class="animate__animated animate__fadeIn" id="instructionScreen">
+    <div style="display: none;" class="animate__animated animate__fadeIn overlay-screen" id="instructionScreen">
       <img class="center-absolute" style="height:100vmin; width:100vmin" src="/assets/strategorules.png">
       <button style="font-size: 3vh; position: fixed; top: 1vh; left: 1vh;" id="backButton">Back</button>
     </div>
     
-    <div style="display: none;" class="animate__animated animate__fadeIn" id="nameChangeScreen"></div>
+    <div style="display: none;" class="animate__animated animate__fadeIn overlay-screen" id="changeNameScreen">
+      <button style="font-size: 3vh; position: fixed; top: 1vh; left: 1vh;" id="cancelName">Cancel</button>
+    </div>
 
     <div id="gameScreen" class="" style="display: none;">
       <div style="font-size: 3vh">Your game code is: <span id="gameCodeDisplay"></span></div>
