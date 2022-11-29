@@ -244,7 +244,6 @@ this gets filter
 .chat-box-wrapper {
   width: 100%;
   height: 100%;
-  padding: 2px;
   outline: 0.5vh solid black;
   resize: none;
   overflow-y: scroll;
@@ -252,7 +251,8 @@ this gets filter
   flex-direction: column-reverse;
 }
 .chat-content {
-  width: 100%;
+  width: 98%;
+  margin: 1%;
   background-color: rgba(200, 200, 200, 0.2);
   overflow-wrap: break-word;
 }
@@ -260,8 +260,8 @@ this gets filter
   background-color: rgba(200, 200, 200, 0.4);
 }
 .chat-input {
+  bottom: calc(-10% - 0.5vh);
   position: absolute;
-  padding: 2px;
   width: 100%;
   height: 10%;
   outline: 0.5vh solid rgb(255, 255, 255);
