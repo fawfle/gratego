@@ -110,7 +110,7 @@ instructionScreen.addEventListener("animationend", () => {
   }
 });
 
-let username = "Opponent";
+let username = "";
 
 // ---------- Chat ----------
 const chatWrapper = document.getElementById("chatBoxWrapper");
@@ -119,9 +119,7 @@ const chatForm = document.getElementById("chatInputForm");
 const chatInput = document.getElementById("chatInput");
 
 const changeNameButton = document.getElementById("changeNameButton")
-changeNameButton.onclick = () => {
-  p
-}
+changeNameButton.onclick = () => enable
 
 chatForm.onsubmit = (e) => {
   e.preventDefault();
