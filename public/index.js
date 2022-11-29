@@ -43,13 +43,14 @@ socket.on("init", (room, playerNumber) => {
   gameCodeDisplay.innerText = room;
   game.playerNumber = playerNumber;
   game.reset();
+  clearChat();
 });
 socket.on("move", (data) => {
   game.handleMove(data);
 });
 socket.on("updateConfirmed", (confirmedPlayers) => game.updateConfirmed(confirmedPlayers));
 socket.on("bothConnected", () => {
-  console.log("connected with opponent");
+  addToChat("Opponent Connected");
   setActive(cancelBtn, false);
 });
 socket.on("disconnected", () => {
@@ -121,24 +122,28 @@ chatForm.onsubmit = (e) => {
   chatInput.value = "";
   if (message === "") return;
   addMessageToChat("You", message);
-  broadcastToChat(socket.id, message);
+  broadcastMessageToChat(socket.id, message);
 };
 
-function broadcastToChat(sender, message) {
+function clearChat() {
+  chatBox.innerHTML = "";
+}
+
+function broadcastMessageToChat(sender, message) {
   socket.emit("messageChat", sender, message)
 }
 
 function addMessageToChat(sender, message) {
-  addToChat(`${sender}:\u{00A0} ${message}`);
+  addToChat(`${sender}:\u{00A0}${message}`);
 }
 
 function addToChat(message) {
   const e = document.createElement("div");
+  e.classList.add("chat-content");
   chatBox.appendChild(e);
   e.innerText = message;
   chatWrapper.scrollTop = chatWrapper.scrollHeight;
 }
 
-socket.on("messageChat", (sender, message) => {
-  addMessageToChat(sender, message);
-})
+socket.on("messageChat", (sender, message) => addMessageToChat(sender, message))
+socket.on("addToChat", (message) => addToChat(message));
