@@ -48,7 +48,11 @@ socket.on("init", (room, playerNumber) => {
 socket.on("move", (data) => {
   game.handleMove(data);
 });
-socket.on("updateConfirmed", (confirmedPlayers) => game.updateConfirmed(confirmedPlayers));
+socket.on("updateConfirmed", (confirmedPlayers) => {
+  game.updateConfirmed(confirmedPlayers);
+  addToChat(confirmedPlayers + " players confirmed");
+})
+
 socket.on("bothConnected", () => {
   addToChat("Opponent Connected");
   setActive(cancelBtn, false);
@@ -114,7 +118,7 @@ function addFadeListener(element) {
 });
 }
 
-let username = "";
+let username = "Opponent";
 
 // ---------- Chat ----------
 const chatWrapper = document.getElementById("chatBoxWrapper");
@@ -133,9 +137,15 @@ cancelNameChange.onclick = () => fadeActive(changeNameScreen, false);
 
 addFadeListener(changeNameScreen);
 
-changeNameForm.onSubmit = (e) => {
+changeNameInput.placeholder = `Enter Name (Current:${username})`
+
+changeNameForm.onsubmit = (e) => {
   e.preventDefault();
-  console.log(changeNameInput.value);
+  if (changeNameInput.value !== "") username = changeNameInput.value;
+  changeNameInput.value = "";
+  changeNameInput.placeholder = `Enter Name (Current:${username})`
+  changeNameInput.blur();
+  fadeActive(changeNameScreen, false);
 }
 
 chatForm.onsubmit = (e) => {
