@@ -125,11 +125,18 @@ const chatInput = document.getElementById("chatInput");
 const changeNameScreen = document.getElementById("changeNameScreen");
 const changeNameButton = document.getElementById("changeNameButton");
 const cancelNameChange = document.getElementById("cancelName");
+const changeNameForm = document.getElementById("nameForm");
+const changeNameInput = document.getElementById("nameInput");
 
 changeNameButton.onclick = () => fadeActive(changeNameScreen, true);
-cancelName.onclick = () => fadeActive(changeNameScreen, false);
+cancelNameChange.onclick = () => fadeActive(changeNameScreen, false);
 
 addFadeListener(changeNameScreen);
+
+changeNameForm.onSubmit = (e) => {
+  e.preventDefault();
+  console.log(changeNameInput.value);
+}
 
 chatForm.onsubmit = (e) => {
   e.preventDefault();
