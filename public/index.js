@@ -129,7 +129,7 @@ function broadcastToChat(sender, message) {
 }
 
 function addMessageToChat(sender, message) {
-  addToChat(`${sender}:&nbsp;${message}`);
+  addToChat(`${sender}:\u{00A0} ${message}`);
 }
 
 function addToChat(message) {
