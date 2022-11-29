@@ -108,3 +108,21 @@ instructionScreen.addEventListener("animationend", () => {
     instructionScreen.style.display = "none";
   }
 });
+
+// ---------- Chat ----------
+const chatWrapper = document.getElementById("chatBoxWrapper");
+const chatBox = document.getElementById("chatBox");
+const chatForm = document.getElementById("chatInputForm");
+const chatInput = document.getElementById("chatInput");
+
+chatForm.onsubmit = (e) => {
+  e.preventDefault();
+  const input = chatInput.value;
+  chatInput.value = "";
+  if (input !== "") addToChat("You", input);
+};
+
+function addToChat(sender, message) {
+  chatBox.innerHTML += `<div class='chat-content'>${sender}:&nbsp;${message}</div>`;
+  chatWrapper.scrollTop = chatWrapper.scrollHeight;
+}
