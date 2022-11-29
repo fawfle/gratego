@@ -117,16 +117,22 @@ const chatInput = document.getElementById("chatInput");
 
 chatForm.onsubmit = (e) => {
   e.preventDefault();
-  const input = chatInput.value;
+  const message = chatInput.value;
   chatInput.value = "";
-  if (input !== "") addToChat("You", input);
+  if (message === "") return;
+  addToChat("You", message);
+  broadcastToChat(socket.id, message);
 };
 
-function EmitToChat() {
-  
+function broadcastToChat() {
+  socket
 }
 
 function addToChat(sender, message) {
   chatBox.innerHTML += `<div class='chat-content'>${sender}:&nbsp;${message}</div>`;
   chatWrapper.scrollTop = chatWrapper.scrollHeight;
 }
+
+socket.on("messageChat", (sender, message) => {
+  addToChat(sender, message);
+})
