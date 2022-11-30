@@ -49,8 +49,9 @@ socket.on("move", (data) => {
   game.handleMove(data);
 });
 socket.on("updateConfirmed", (confirmedPlayers) => {
-  game.updateConfirmed(confirmedPlayers);
-  if (confirmedPlayers !== 0) addToChat("layout confirmed");
+  let starting = game.updateConfirmed(confirmedPlayers);
+  if (starting) addToChat("Starting Game")
+  else if (confirmedPlayers !== 0) addToChat("Opponent's Layout Confirmed");
 })
 
 socket.on("bothConnected", () => {
@@ -137,13 +138,13 @@ cancelNameChange.onclick = () => fadeActive(changeNameScreen, false);
 
 addFadeListener(changeNameScreen);
 
-changeNameInput.placeholder = username
+changeNameInput.placeholder = username;
 
 changeNameForm.onsubmit = (e) => {
   e.preventDefault();
   if (changeNameInput.value !== "") username = changeNameInput.value;
   changeNameInput.value = "";
-  changeNameInput.placeholder = username
+  changeNameInput.placeholder = username;
   changeNameInput.blur();
   fadeActive(changeNameScreen, false);
 }

@@ -290,7 +290,9 @@ export class GameHandler {
       for (let i = 0; i < 40; i ++) {
         this.addUnit(unitList[i], true).classList.add("disabled");
       }
+      return true;
     }
+    return false;
   }
   setTurn(turn) {
     this.turn = turn;
