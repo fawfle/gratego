@@ -153,9 +153,9 @@ chatForm.onsubmit = (e) => {
   e.preventDefault();
   const message = chatInput.value;
   chatInput.value = "";
+  chatInput.blur();
   if (message === "") return;
   addMessageToChat("You", message);
-  chatInput.blur();
   broadcastMessageToChat(username, message);
 };
 
