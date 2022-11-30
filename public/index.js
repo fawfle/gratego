@@ -137,13 +137,13 @@ cancelNameChange.onclick = () => fadeActive(changeNameScreen, false);
 
 addFadeListener(changeNameScreen);
 
-changeNameInput.placeholder = `Enter Name (Current:${username})`
+changeNameInput.placeholder = username
 
 changeNameForm.onsubmit = (e) => {
   e.preventDefault();
   if (changeNameInput.value !== "") username = changeNameInput.value;
   changeNameInput.value = "";
-  changeNameInput.placeholder = `Enter Name (Current:${username})`
+  changeNameInput.placeholder = username
   changeNameInput.blur();
   fadeActive(changeNameScreen, false);
 }
