@@ -3,7 +3,7 @@
   --secondary-color: white;
   --player-color: blue;
   --enemy-color: red;
-  --grid-size: 9.2vw;
+  --grid-size: 9.2vmin;
   --player-filter: invert(7%) sepia(100%) saturate(7414%) hue-rotate(248deg) brightness(104%) contrast(142%);
   --enemy-filter: invert(15%) sepia(100%) saturate(7445%) hue-rotate(4deg) brightness(111%) contrast(115%);
 }
@@ -156,8 +156,8 @@ body {
 #setupPanel {
   background: rgba(0, 0, 0, 1);
   opacity: 0.5;
-  width: calc((var(--grid-size) * 10) + 4.5vw);
-  height: calc(var(--grid-size) * 6 + 3vw);
+  width: calc((var(--grid-size) * 10) + 4.5vmin);
+  height: calc(var(--grid-size) * 6 + 3vmin);
   z-index: 2;
   position: absolute;
   pointer-events: auto;
