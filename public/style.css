@@ -3,7 +3,7 @@
   --secondary-color: white;
   --player-color: blue;
   --enemy-color: red;
-  --grid-size: 9.2vh;
+  --grid-size: 9.2vmin;
   --player-filter: invert(7%) sepia(100%) saturate(7414%) hue-rotate(248deg) brightness(104%) contrast(142%);
   --enemy-filter: invert(15%) sepia(100%) saturate(7445%) hue-rotate(4deg) brightness(111%) contrast(115%);
 }
@@ -316,7 +316,7 @@ input {
   color: white;
   opacity: 0.8;
   
-  transition: all 0.1s ease-in-out;
+  transition: opacity 0.1s ease-in-out;
 }
 .name-input:focus {
   opacity: 1;
