@@ -268,8 +268,8 @@ export class GameHandler {
     for (let i = 0; i < 40; i++) {
       if (unitList[i] === rank) {
         let e = document.getElementById(`units${i}`);
-        if (e.classList.contains("disabled")) {
-          e.classList.remove("disabled");
+        if (e.classList.contains("disabled-unit")) {
+          e.classList.remove("disabled-unit");
           return e;
         }
       }
@@ -288,7 +288,7 @@ export class GameHandler {
       this.deselectAll();
       this.setTurn(this.playerNumber === 1);
       for (let i = 0; i < 40; i ++) {
-        this.addUnit(unitList[i], true).classList.add("disabled");
+        this.addUnit(unitList[i], true).classList.add("disabled-unit");
       }
       return true;
     }
