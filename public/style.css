@@ -184,7 +184,7 @@ button:hover {
 }
 .disabled-unit {
   opacity: 0.6;
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.2);
   pointer-events: none;
   -moz-user-select: -moz-none;
   -khtml-user-select: none;
