@@ -318,12 +318,15 @@ export class GameHandler {
 function setRank(item, rank) {
   item.rank = rank;
   item.classList.remove("unknown");
-  if (rank) {
-    item.style.color = item.enemy ? ENEMY_COLOR : PLAYER_COLOR;
-    item.innerHTML = rank === -1 ? "?" : rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
-    if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
-    else item.classList.add("unknown");
-  } else item.innerHTML = "";
+  if (!rank) {
+    item.innerHTML = "";
+    return;
+  }
+  item.style.color = item.enemy ? ENEMY_COLOR : PLAYER_COLOR;
+  item.innerHTML = rank === -1 ? "?" : rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
+  if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
+  else item.classList.add("unknown");
+  /*if (!item.enemy && item.discovered)*/ item.innerHTML += `<img src=/assets/eye.png class="discovered-unit-icon unit-colorize"></img>`
 }
 
 function updateCSS(player, enemy) {
