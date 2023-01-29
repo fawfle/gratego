@@ -169,28 +169,36 @@ export class GameHandler {
     let rToIndex = !attacker ? 99 - data.toIndex : data.toIndex;
     let rFromIndex = !attacker ? 99 - data.fromIndex : data.fromIndex;
     let isWinner = data.winner === this.playerNumber;
+    
+    let fromSpace = this.spaces[rFromIndex];
+    let toSpace = this.spaces[rToIndex];
     // move
     if (data.type === "move") {
-      this.spaces[rToIndex].enemy = this.spaces[rFromIndex].enemy
-      this.spaces[rFromIndex].enemy = false;
-      setRank(this.spaces[rToIndex], this.spaces[rFromIndex].rank);
-      setRank(this.spaces[rFromIndex], null);
+      toSpace.enemy = fromSpace.enemy;
+      toSpace.discovered = fromSpace.discovered;
+      fromSpace.enemy = false;
+      fromSpace.discovered = false;
+      setRank(toSpace, fromSpace.rank);
+      setRank(fromSpace, null);
       // attack
     } else if (data.type === "attack") {
       if (data.winner !== 0) {
-        this.spaces[rToIndex].enemy = !isWinner;
+        toSpace.enemy = !isWinner;
+        toSpace.discovered = true;
         if (isWinner) deadUnit = this.setUnitActive(data.deadRank);
-        if (attacker && isWinner) setRank(this.spaces[rToIndex], this.spaces[rFromIndex].rank);
-        //else if (!attacker && !isWinner) setRank(this.spaces[rToIndex], data.aliveRank);
-        else setRank(this.spaces[rToIndex], data.aliveRank);
-        setRank(this.spaces[rFromIndex], null);
+        if (attacker && isWinner) setRank(toSpace, fromSpace.rank);
+        //else if (!attacker && !isWinner) setRank(toSpace, data.aliveRank);
+        else setRank(toSpace, data.aliveRank);
       } else {
         // tie
         deadUnit = this.setUnitActive(data.deadRank);
-        setRank(this.spaces[rToIndex], null);
-        setRank(this.spaces[rFromIndex], null);
+        setRank(toSpace, null);
       }
-      this.spaces[rFromIndex].enemy = false;
+      
+      fromSpace.enemy = false;
+      fromSpace.discovered = false;
+      setRank(fromSpace, null);
+      
       if (data.won) {
         if (attacker) {
           alert("You Win!");
@@ -200,8 +208,8 @@ export class GameHandler {
     }
     if (!attacker) this.setTurn(true);
     this.deselectAll(true);
-    this.spaces[rFromIndex].classList.add("hilighted2");
-    this.spaces[rToIndex].classList.add("hilighted2");
+    fromSpace.classList.add("hilighted2");
+    toSpace.classList.add("hilighted2");
     if (deadUnit !== null) deadUnit.classList.add("hilighted2");
   }
   select(item) {
