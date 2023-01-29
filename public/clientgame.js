@@ -55,6 +55,7 @@ export class GameHandler {
     this.confirmButton.style.display = "block";
     this.confirmButton.classList.add("disabled");
     if (Object.keys(this.removedUnitIds).length >= 40) this.confirmButton.classList.remove("disabled");
+    document.querySelectorAll(".disabled-unit").forEach((item) => item.classList.remove("disabled-unit"));
     this.confirmed = false;
     this.selected = null;
     this.hovering = null;
@@ -326,7 +327,7 @@ function setRank(item, rank) {
   item.innerHTML = rank === -1 ? "?" : rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
   if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
   else item.classList.add("unknown");
-  /*if (!item.enemy && item.discovered)*/ item.innerHTML += `<img src=/assets/eye.png class="discovered-unit-icon unit-colorize"></img>`
+  if (!item.enemy && item.discovered) item.innerHTML += `<img src=/assets/eye.png class="discovered-unit-icon unit-colorize"></img>`
 }
 
 function updateCSS(player, enemy) {
