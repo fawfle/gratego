@@ -25,6 +25,7 @@ export class GameHandler {
       this.confirmButton.classList.add("disabled");
       this.socket.emit("confirmBoard", this.exportLayout());
       this.confirmed = true;
+      this.deselectAll(true);
     };
     // keys
     document.addEventListener("keydown", (k) => {
