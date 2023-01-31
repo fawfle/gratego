@@ -70,6 +70,7 @@ export class GameHandler {
     // set spaces onclicks
     for (let i = 0; i < 100; i++) {
       let space = document.getElementById(i);
+      space.discovered = false;
       space.enemy = false;
       space.index = i;
       this.spaces[i] = space;
@@ -96,6 +97,7 @@ export class GameHandler {
       let unitElement = document.getElementById(key);
       this.units[key] = unitElement;
       unitElement.enemy = false;
+      unitElement.discovered = false;
       setRank(unitElement, unitList[i]);
       unitElement.onclick = () => this.unitClicked(key);
       unitElement.style.display = "flex";
