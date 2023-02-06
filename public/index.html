@@ -11,7 +11,7 @@
     
     <script src="/socket.io/socket.io.js"></script>
     <script type="module" src="index.js"></script>
-  <head>
+  </head>
   <body scroll="no" style="overflow: hidden;">
     <div id="menuScreen" class="menu_slide">
       <button style="z-index: 1; position: fixed;" type="submit" id="changeNameButton">Change Name</button>
@@ -54,8 +54,8 @@
         <div id="setupPanel"></div>
         <div id="board" class="uninteractable grid"></div>
       </div>
-      <div style="top: 99%; left: calc(100% - 2.5vh)" class="slide_in_right uninteractable grid-container right-absolute">
-        <div style="grid-template-columns: repeat(5, var(--grid-size)); grid-template-rows: repeat(8, var(--grid-size));" id="units" class="uninteractable grid"></div>
+      <div id="unitDisplay" class="slide_in_right uninteractable grid-container right-absolute">
+        <div id="units" class="uninteractable grid"></div>
       </div>
       <button style="font-size: 3vh; margin-top: 5px;" type="submit" class="display-none" id="cancelButton">Cancel</button>
       <button style="font-size: 3vh; margin-top: 5px;" type="submit" class="display-none" id="confirmBoard">Confirm Layout (<span id="confirmed">0</span>/2)</button>
