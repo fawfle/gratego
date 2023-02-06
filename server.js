@@ -97,7 +97,6 @@ function newConnection(socket) {
   })
 }
 
-////////////
 // Utility Functions
 function searchRoomId(roomId_, array_) {
   for (let i = 0; i < array_.length; i++) {

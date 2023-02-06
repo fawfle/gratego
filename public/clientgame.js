@@ -1,52 +1,61 @@
 import * as utils from "./clientutils.js";
 import { getFilter } from "./filter.js";
+import Unit from "./unit.js";
+import { addToChat } from "./index.js";
 
 const r = document.querySelector(':root');
 let PLAYER_COLOR = "rgb(0,0,240)";
 let ENEMY_COLOR = "rgb(240, 0, 0)";
 updateCSS(PLAYER_COLOR, ENEMY_COLOR);
 
-// look up table for what units you have
+// look up table for units
 let unitList = [12, 11, 11, 11, 11, 11, 11, 10, 9, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1];
 
 export class GameHandler {
   constructor(socket) {
     this.socket = socket;
     this.spaces = {};
-    this.units = {};
+    this.availableUnits = {};
+    this.unavailableUnitIds = {};
     this.setupPanel = document.getElementById("setupPanel");
     this.turnText = document.getElementById("turnText");
     this.confirmButton = document.getElementById("confirmBoard");
     this.confirmedText = document.getElementById("confirmed");
+    
+    // gives elements SetUnit
+    for (let i = 0; i < 100; i++) { let space = document.getElementById(i); space.setUnit = (unit) => setUnit(space, unit); }
+    for (let i = 0; i < 40; i++) { let unitSpace = document.getElementById(`units${i}`); unitSpace.setUnit = (unit) => setUnit(unitSpace, unit); }
+    
     this.hardReset();
-    this.confirmButton.onclick = () => {
+    
+     this.confirmButton.onclick = () => {
       if (this.confirmed) return;
       this.state = "waiting";
       this.confirmButton.classList.add("disabled");
       this.socket.emit("confirmBoard", this.exportLayout());
       this.confirmed = true;
-      this.deselectAll(true);
+      this.deselectAll();
     };
     // keys
     document.addEventListener("keydown", (k) => {
-      if (this.hovering === null || this.hovering.rank != null) return;
+      if (this.hovering === null || this.hovering.unit != null) return;
 
-      let newRank;
+      let keyRank;
       if (parseFloat(k.key)) {
         if (!(0 <= parseFloat(k.key) <= 9)) return;
-        newRank = parseFloat(k.key);
+        keyRank = parseFloat(k.key);
       }
-      if (k.key === "0") newRank = 10;
-      if (k.key === "s") newRank = 1;
-      if (k.key === "b") newRank = 11;
-      if (k.key === "f") newRank = 12;
+      if (k.key === "0") keyRank = 10;
+      else if (k.key === "s") keyRank = 1;
+      else if (k.key === "b") keyRank = 11;
+      else if (k.key === "f") keyRank = 12;
 
-      let unitOfRankKey = Object.keys(this.units).find((key) => this.units[key].style.display !== "none" && this.units[key].rank === newRank);
+      let unitOfRankKey = Object.keys(this.availableUnits).find((key) => this.availableUnits[key].style.display !== "none" && this.availableUnits[key].unit.rank === keyRank);
       if (!unitOfRankKey) return;
-      this.removeUnit(this.units[unitOfRankKey]);
-      setRank(this.hovering, newRank);
-      this.deselectAll();
-      if (Object.keys(this.removedUnitIds).length >= 40) this.confirmButton.classList.remove("disabled");
+      this.removeAvailableUnit(this.availableUnits[unitOfRankKey]);
+      this.hovering.setUnit(new Unit(keyRank, false));
+      this.deselect();
+      if (Object.keys(this.unavailableUnitIds).length >= 40) this.confirmButton.classList.remove("disabled");
     });
   }
   reset() {
@@ -55,51 +64,43 @@ export class GameHandler {
     this.setupPanel.style.display = "inline-block";
     this.confirmButton.style.display = "block";
     this.confirmButton.classList.add("disabled");
-    if (Object.keys(this.removedUnitIds).length >= 40) this.confirmButton.classList.remove("disabled");
+    if (Object.keys(this.unavailableUnitIds).length >= 40) this.confirmButton.classList.remove("disabled");
     document.querySelectorAll(".disabled-unit").forEach((item) => item.classList.remove("disabled-unit"));
     this.confirmed = false;
     this.selected = null;
     this.hovering = null;
     this.turn = false;
     this.updateConfirmed(0);
-    this.deselectAll(true);
+    this.deselectAll();
   }
   resetBoard() {
     this.space = {};
-    this.units = {};
-    this.removedUnitIds = {};
+    this.availableUnits = {};
+    this.unavailableUnitIds = {};
     // set spaces onclicks
     for (let i = 0; i < 100; i++) {
       let space = document.getElementById(i);
-      space.discovered = false;
-      space.enemy = false;
+      space.unit = null;
       space.index = i;
       this.spaces[i] = space;
-      let lake = i === 42 || i === 43 || i === 46 || i === 47 || i === 52 || i === 53 || i === 56 || i === 57;
-      space.lake = lake;
-      if (lake) space.style.backgroundColor = "blue";
+      let isLake = i === 42 || i === 43 || i === 46 || i === 47 || i === 52 || i === 53 || i === 56 || i === 57;
+      space.lake = isLake;
+      if (isLake) space.style.backgroundColor = "blue";
       else {
         space.onclick = () => this.spaceClicked(i);
         space.onmouseover = () => (this.hovering = space);
         space.onmouseout = () => (this.hovering = null);
       }
-      if (i < 40) {
-        space.enemy = true;
-        setRank(space, -1);
-        space.style.color = ENEMY_COLOR;
-      } else {
-        if (59 < i < 100) space.style.color = PLAYER_COLOR;
-        setRank(space, null);
-      }
+      // set enemy
+      if (i < 40) space.setUnit(new Unit(-1, true));
+      else space.setUnit(null);
     }
-    // set units onclicks
+    // set available units onclicks
     for (let i = 0; i < 40; i++) {
       let key = `units${i}`;
       let unitElement = document.getElementById(key);
-      this.units[key] = unitElement;
-      unitElement.enemy = false;
-      unitElement.discovered = false;
-      setRank(unitElement, unitList[i]);
+      this.availableUnits[key] = unitElement;
+      unitElement.setUnit(new Unit(unitList[i], false));
       unitElement.onclick = () => this.unitClicked(key);
       unitElement.style.display = "flex";
       unitElement.classList.remove("disabled");
@@ -112,57 +113,56 @@ export class GameHandler {
   spaceClicked(key) {
     let clickedSpace = this.spaces[key];
     if (this.selected === clickedSpace) {
-      this.deselectAll();
+      this.deselect();
       return;
     }
     // handle setup
     if (this.state === "setup") {
-      if (this.selected != null) {
-        let selectedRank = this.selected.rank;
-        if (selectedRank) {
-          // if selected a unit
-          if (Object.values(this.units).includes(this.selected)) {
-            this.removeUnit(this.selected);
-            this.addUnit(clickedSpace.rank);
-            if (Object.keys(this.removedUnitIds).length >= 40) this.confirmButton.classList.remove("disabled");
-          } else {
-            // switch ranks if selected is not unit
-            setRank(this.selected, clickedSpace.rank);
-          }
-          setRank(clickedSpace, selectedRank);
-          this.deselectAll();
-          return;
+      if (this.selected != null && this.selected.unit != null) {
+        // use selectedUnit to store it if we change the actual selected unit
+        const selectedUnit = this.selected.unit;
+        if (Object.values(this.availableUnits).includes(this.selected)) {
+          this.removeAvailableUnit(this.selected);
+          if (clickedSpace.unit != null) this.addUnit(clickedSpace.unit.rank);
+          if (Object.keys(this.unavailableUnitIds).length >= 40) this.confirmButton.classList.remove("disabled");
+        } else {
+          // switch
+          this.selected.setUnit(clickedSpace.unit);
         }
+        clickedSpace.setUnit(selectedUnit);
+        this.deselect();
+        return;
       }
-      this.deselectAll();
+      this.deselect();
       this.select(clickedSpace);
+      return;
       //if (this.selected.rank) this.hilightSetupSpaces();
     }
     // game running and my turn
-    else if (this.state === "active" && this.turn) {
+    if (this.state === "active" && this.turn) {
       if (this.selected !== null) {
         if (clickedSpace.classList.contains("hilighted")) {
           this.socket.emit("move", this.selected.index, clickedSpace.index);
           this.setTurn(false);
-          this.deselectAll();
+          this.deselect();
           return;
         }
       }
-      if (!clickedSpace.rank || clickedSpace.enemy || clickedSpace.rank === 11 || clickedSpace.rank === 12) return;
-      this.deselectAll();
+      if (clickedSpace.unit == null || clickedSpace.unit.isUnmovable()) return;
+      this.deselect();
       this.select(clickedSpace);
-      this.hilightMoves(clickedSpace, clickedSpace.rank === 2);
+      this.hilightMoves(clickedSpace, clickedSpace.unit.rank === 2);
     }
   }
   unitClicked(key) {
     if (this.state !== "setup") return;
-    let clickedUnit = this.units[key];
+    let clickedUnit = this.availableUnits[key];
     if (this.selected === clickedUnit) {
-      this.deselectAll();
+      this.deselect();
       return;
     }
     if (this.state === "setup") {
-      this.deselectAll();
+      this.deselect();
       this.select(clickedUnit);
       //this.hilightSetupSpaces();
     }
@@ -176,32 +176,26 @@ export class GameHandler {
     
     let fromSpace = this.spaces[rFromIndex];
     let toSpace = this.spaces[rToIndex];
-    // move
-    if (data.type === "move") {
-      toSpace.enemy = fromSpace.enemy;
-      toSpace.discovered = fromSpace.discovered;
-      fromSpace.enemy = false;
-      fromSpace.discovered = false;
-      setRank(toSpace, fromSpace.rank);
-      setRank(fromSpace, null);
-      // attack
-    } else if (data.type === "attack") {
+    
+    if (data.type === "move") { // move
+      toSpace.setUnit(fromSpace.unit);
+      fromSpace.setUnit(null);
+    } else if (data.type === "attack") { // attack
       if (data.winner !== 0) {
-        toSpace.enemy = !isWinner;
-        toSpace.discovered = true;
         if (isWinner) deadUnit = this.setUnitActive(data.deadRank);
-        if (attacker && isWinner) setRank(toSpace, fromSpace.rank);
-        //else if (!attacker && !isWinner) setRank(toSpace, data.aliveRank);
-        else setRank(toSpace, data.aliveRank);
-      } else {
-        // tie
+        // set spaces units
+        //if (attacker && isWinner) toSpace.setUnit(fromSpace.unit);
+        //else {
+          let newUnit = new Unit(data.aliveRank, !isWinner);
+          newUnit.discovered = true;
+          toSpace.setUnit(newUnit);
+        //}
+      } else { // tie
         deadUnit = this.setUnitActive(data.deadRank);
-        setRank(toSpace, null);
+        toSpace.setUnit(null);
       }
       
-      fromSpace.enemy = false;
-      fromSpace.discovered = false;
-      setRank(fromSpace, null);
+      fromSpace.setUnit(null);
       
       if (data.won) {
         if (attacker) {
@@ -211,10 +205,10 @@ export class GameHandler {
       }
     }
     if (!attacker) this.setTurn(true);
-    this.deselectAll(true);
-    fromSpace.classList.add("hilighted2");
-    toSpace.classList.add("hilighted2");
-    if (deadUnit !== null) deadUnit.classList.add("hilighted2");
+    this.deselectAll();
+    fromSpace.classList.add("move-hilight");
+    toSpace.classList.add("move-hilight");
+    if (deadUnit !== null) deadUnit.classList.add("move-hilight");
   }
   select(item) {
     this.selected = item;
@@ -230,8 +224,7 @@ export class GameHandler {
     if (y !== 9) possibleMoves.push(this.spaces[index + 10]);
     if (y !== 0) possibleMoves.push(this.spaces[index - 10]);
     possibleMoves.forEach((moveSpace) => {
-      if (moveSpace.lake) return;
-      if (moveSpace.rank && !moveSpace.enemy) return;
+      if (this.isInvalidMove(moveSpace)) return;
       moveSpace.classList.add("hilighted");
     });
     if (!isScout) return;
@@ -243,15 +236,14 @@ export class GameHandler {
         let moveIndex = parseFloat(moveSpace.index);
         let nextSpace = this.spaces[moveIndex - offset * i];
         let nextIndex = parseFloat(nextSpace.index);
-        if (nextSpace.lake) return;
-        if (nextSpace.rank && !nextSpace.enemy) return;
+        if (this.isInvalidMove(nextSpace)) return;
         nextSpace.classList.add("hilighted");
         let nextSpaceX = nextIndex % 10;
         let nextSpaceY = Math.floor(nextIndex / 10);
         let horizontal = Math.abs(offset) === 1;
         if (horizontal && (nextSpaceX === 0 || nextSpaceX === 9)) return;
         if (!horizontal && (nextSpaceY === 0 || nextSpaceY === 9)) return;
-        if (nextSpace.rank && nextSpace.enemy) return;
+        if (nextSpace.unit != null && nextSpace.unit.enemy) return;
         i++;
       }
     });
@@ -259,21 +251,23 @@ export class GameHandler {
   hilightSetupSpaces() {
     for (let i = 60; i < 100; i++) this.spaces[i].classList.add("hilighted");
   }
-  deselectAll(trueDeselect = false) {
+  deselect() {
     this.selected = null;
     document.querySelectorAll(".selected").forEach((item) => item.classList.remove("selected"));
     document.querySelectorAll(".hilighted").forEach((item) => item.classList.remove("hilighted"));
-    if (trueDeselect) document.querySelectorAll(".hilighted2").forEach((item) => item.classList.remove("hilighted2"));
+  }
+  deselectAll() {
+    this.deselect();
+    document.querySelectorAll(".move-hilight").forEach((item) => item.classList.remove("move-hilight"));
   }
   addUnit(rank, enemy = false) {
     if (!rank) return;
-    let id = utils.getObjKey(this.removedUnitIds, rank);
+    let id = utils.getObjKey(this.unavailableUnitIds, rank);
     let unitElement = document.getElementById(id);
     unitElement.style.display = "flex";
-    // pretty much setrank stuff
-    unitElement.enemy = enemy;
-    setRank(unitElement, rank);
-    delete this.removedUnitIds[id];
+    
+    unitElement.setUnit(new Unit(rank, enemy));
+    delete this.unavailableUnitIds[id];
     return unitElement;
   }
   setUnitActive(rank) {
@@ -287,9 +281,14 @@ export class GameHandler {
       }
     }
   }
-  removeUnit(item) {
+  removeAvailableUnit(item) {
     item.style.display = "none";
-    this.removedUnitIds[item.id] = item.rank;
+    this.unavailableUnitIds[item.id] = item.unit.rank;
+  }
+  isInvalidMove(space) {
+    if (space.lake) return true;
+    if (space.unit != null && !space.unit.enemy) return true;
+    return false;
   }
   updateConfirmed(confirmed) {
     this.confirmedText.innerHTML = confirmed;
@@ -317,20 +316,41 @@ export class GameHandler {
     }
     return layout;
   }
+  
+  command(command) {
+    if (command === "fillBoard") this.fillBoard();
+    else addToChat("Error: command " + command + " not found.");
+  }
+  
+  fillBoard() {
+    this.deselectAll();
+    let i = 99;
+    for (const unitElement of Object.values(this.availableUnits)) {
+      let space;
+      do {
+        space = this.spaces[i];
+        i--;
+      } while (space.unit != null);
+       this.removeAvailableUnit(unitElement);
+      space.setUnit(unitElement.unit);
+    }
+    this.confirmButton.classList.remove("disabled");
+  }
 }
 
-function setRank(item, rank) {
-  item.rank = rank;
-  item.classList.remove("unknown");
-  if (!rank) {
-    item.innerHTML = "";
+// meant to be added as function for spaces (unit) => setUnit(space, unit);
+function setUnit(space, unit) {
+  space.unit = unit;
+  space.classList.remove("unknown");
+  if (unit === null) {
+    space.innerHTML = "";
     return;
-  }
-  item.style.color = item.enemy ? ENEMY_COLOR : PLAYER_COLOR;
-  item.innerHTML = rank === -1 ? "?" : rank === 1 ? "S" : rank <= 10 ? rank : rank === 11 ? "" : "";
-  if (rank !== - 1) item.innerHTML += `<img src='/assets/piece${rank}.png' class='fill-image ${item.enemy ? "enemy" : "unit"}-colorize'></img>`;
-  else item.classList.add("unknown");
-  if (!item.enemy && item.discovered) item.innerHTML += `<img src=/assets/eye.png class="discovered-unit-icon unit-colorize"></img>`
+  }  
+  space.style.color = unit.enemy ? ENEMY_COLOR : PLAYER_COLOR;
+  space.innerHTML = unit.rank === -1 ? "?" : unit.rank === 1 ? "S" : unit.rank <= 10 ? unit.rank : unit.rank === 11 ? "" : "";
+  if (unit.rank !== - 1) space.innerHTML += `<img src='/assets/piece${unit.rank}.png' class='fill-image ${unit.enemy ? "enemy" : "unit"}-colorize'></img>`;
+  else space.classList.add("unknown");
+  if (!unit.enemy && unit.discovered) space.innerHTML += `<img src=/assets/eye.png class="discovered-unit-icon unit-colorize"></img>`
 }
 
 function updateCSS(player, enemy) {

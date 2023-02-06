@@ -7,7 +7,7 @@ module.exports.Game = class Game {
     };
   }
   addLayout(piece, playerNumber) {
-    piece.forEach((p) => this.setRank(this.toCoords(p.index, playerNumber), p.rank));
+    piece.forEach((p) => this.setRank(this.toCoords(p.index, playerNumber), p.unit != null ? p.unit.rank : null));
   }
   toCoords(index, playerNumber) {
     let x = index % 10;

@@ -55,7 +55,7 @@ socket.on("updateConfirmed", (confirmedPlayers) => {
 })
 
 socket.on("bothConnected", () => {
-  addToChat("Opponent Connected");
+  addToChat("Connected");
   setActive(cancelBtn, false);
 });
 socket.on("disconnected", () => {
@@ -155,6 +155,10 @@ chatForm.onsubmit = (e) => {
   chatInput.value = "";
   chatInput.blur();
   if (message === "") return;
+  if (message.substring(0, 9) === "/command ") {
+    game.command(message.substring(9));
+    return; 
+  }
   addMessageToChat("You", message);
   broadcastMessageToChat(username, message);
 };
@@ -171,7 +175,7 @@ function addMessageToChat(sender, message) {
   addToChat(`${sender}:\u{00A0}${message}`);
 }
 
-function addToChat(message) {
+export function addToChat(message) {
   const e = document.createElement("div");
   e.classList.add("chat-content");
   chatBox.appendChild(e);
