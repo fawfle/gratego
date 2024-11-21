@@ -104,6 +104,7 @@ export class GameHandler {
       unitElement.onclick = () => this.unitClicked(key);
       unitElement.style.display = "flex";
       unitElement.classList.remove("disabled");
+      unitElement.innerHTML += `<img src=/assets/eye.png class="dead-player-unit-icon unit-colorize"></img>`;
     }
   }
   hardReset() {
@@ -183,7 +184,7 @@ export class GameHandler {
     } else if (data.type === "attack") { // attack
       if (data.winner !== 0) {
         if (isWinner) deadUnit = this.setDeadEnemyUnitActive(data.deadRank);
-        else deadUnit = this.setDeadPlayerUnitActive(data.deadRank);
+        //else deadUnit = this.setDeadPlayerUnitActive(data.deadRank);
         // set spaces units
         //if (attacker && isWinner) toSpace.setUnit(fromSpace.unit);
         //else {
@@ -193,7 +194,7 @@ export class GameHandler {
         //}
       } else { // tie
         deadUnit = this.setDeadEnemyUnitActive(data.deadRank);
-        this.setDeadPlayerUnitActive(data.deadRank);
+        //this.setDeadPlayerUnitActive(data.deadRank);
         
         toSpace.setUnit(null);
       }
@@ -209,9 +210,9 @@ export class GameHandler {
     }
     if (!attacker) this.setTurn(true);
     this.deselectAll();
-    fromSpace.classList.add("move-hilight");
+    fromSpace.classList.add("move-hilight-sub");
     toSpace.classList.add("move-hilight");
-    if (deadUnit !== null) deadUnit.classList.add("move-hilight");
+    if (deadUnit !== null) deadUnit.classList.add("move-hilight"); // highlight what died
   }
   select(item) {
     this.selected = item;
@@ -262,6 +263,7 @@ export class GameHandler {
   deselectAll() {
     this.deselect();
     document.querySelectorAll(".move-hilight").forEach((item) => item.classList.remove("move-hilight"));
+    document.querySelectorAll(".move-hilight-sub").forEach((item) => item.classList.remove("move-hilight-sub"));
   }
   addUnit(rank, enemy = false) {
     if (!rank) return;

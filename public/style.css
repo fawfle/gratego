@@ -128,6 +128,11 @@ body {
   background-color: rgba(255, 255, 0, 0.2);
   position: relative;
 }
+.move-hilight-sub {
+  background-color: rgba(255, 255, 0, 0.1);
+  position: relative;
+}
+
 .selected {
   background-color: rgba(0, 0, 0, 0.25) !important;
   position: relative;
@@ -215,6 +220,14 @@ this gets filter
   outline: none;
 }
 .discovered-unit-icon {
+  position: absolute;
+  margin: 0;
+  height: 25%;
+  width: 25%;
+  right: 0.2vh;
+  top: 0;
+}
+.dead-player-unit-icon {
   position: absolute;
   margin: 0;
   height: 25%;
