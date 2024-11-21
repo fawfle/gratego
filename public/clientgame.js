@@ -184,7 +184,7 @@ export class GameHandler {
     } else if (data.type === "attack") { // attack
       if (data.winner !== 0) {
         if (isWinner) deadUnit = this.setDeadEnemyUnitActive(data.deadRank);
-        //else deadUnit = this.setDeadPlayerUnitActive(data.deadRank);
+        else deadUnit = this.setDeadPlayerUnitActive(data.deadRank);
         // set spaces units
         //if (attacker && isWinner) toSpace.setUnit(fromSpace.unit);
         //else {
@@ -194,7 +194,7 @@ export class GameHandler {
         //}
       } else { // tie
         deadUnit = this.setDeadEnemyUnitActive(data.deadRank);
-        //this.setDeadPlayerUnitActive(data.deadRank);
+        this.setDeadPlayerUnitActive(data.deadRank);
         
         toSpace.setUnit(null);
       }
@@ -212,7 +212,7 @@ export class GameHandler {
     this.deselectAll();
     fromSpace.classList.add("move-hilight-sub");
     toSpace.classList.add("move-hilight");
-    if (deadUnit !== null) deadUnit.classList.add("move-hilight"); // highlight what died
+    if (deadUnit !== null) deadUnit.classList.add("move-hilight"); // highlight what died in menu
   }
   select(item) {
     this.selected = item;
@@ -290,7 +290,7 @@ export class GameHandler {
     for (let i = 0; i < 40; i++) {
       if (unitList[i] === rank) {
         let e = document.getElementById(`units${i}`);
-        if (!e.innerHTML.contains("dead-player-unit-icon")) {
+        if (!e.innerHTML.includes("dead-player-unit-icon")) {
           e.innerHTML += `<img src=/assets/skull.png class="dead-player-unit-icon unit-colorize"></img>`;
           return e;
         }
@@ -341,11 +341,8 @@ export class GameHandler {
   fillBoard() {
     this.deselectAll();
     let i = 99;
-    console.log(Object.values(this.unavailableUnitIds));
     for (const unitElement of Object.values(this.availableUnits)) {
-      console.log(unitElement.unit);
-      console.log(Object.values(this.unavailableUnitIds).includes(unitElement.unit));
-      if (Object.values(this.unavailableUnitIds).includes(unitElement.unit)) continue;
+      if (unitElement.style.display == "none") continue;
       
       let space;
       do {

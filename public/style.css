@@ -108,7 +108,7 @@ body {
   vertical-align: top;
   padding-left: 0.5vh;
   font-family: Arial, serif;
-  font-size: 4vh;
+  font-size: min(2vw, 4vh);
   font-weight: bold;
   /*background-color: transparent;*/
   outline: 0.5vh solid black;
@@ -233,7 +233,8 @@ this gets filter
   height: 25%;
   width: 25%;
   right: 0.2vh;
-  top: 0;
+  top: 0.1vh;
+  opacity: 0.4;
 }
 .unknown {
   justify-content: center;
