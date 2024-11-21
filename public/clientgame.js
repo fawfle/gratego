@@ -182,7 +182,8 @@ export class GameHandler {
       fromSpace.setUnit(null);
     } else if (data.type === "attack") { // attack
       if (data.winner !== 0) {
-        if (isWinner) deadUnit = this.setUnitActive(data.deadRank);
+        if (isWinner) deadUnit = this.setDeadEnemyUnitActive(data.deadRank);
+        else deadUnit = this.setDeadPlayerUnitActive(data.deadRank);
         // set spaces units
         //if (attacker && isWinner) toSpace.setUnit(fromSpace.unit);
         //else {
@@ -191,7 +192,9 @@ export class GameHandler {
           toSpace.setUnit(newUnit);
         //}
       } else { // tie
-        deadUnit = this.setUnitActive(data.deadRank);
+        deadUnit = this.setDeadEnemyUnitActive(data.deadRank);
+        this.setDeadPlayerUnitActive(data.deadRank);
+        
         toSpace.setUnit(null);
       }
       
@@ -270,12 +273,23 @@ export class GameHandler {
     delete this.unavailableUnitIds[id];
     return unitElement;
   }
-  setUnitActive(rank) {
+  setDeadEnemyUnitActive(rank) {
     for (let i = 0; i < 40; i++) {
       if (unitList[i] === rank) {
         let e = document.getElementById(`units${i}`);
         if (e.classList.contains("disabled-unit")) {
           e.classList.remove("disabled-unit");
+          return e;
+        }
+      }
+    }
+  }
+  setDeadPlayerUnitActive(rank) {
+    for (let i = 0; i < 40; i++) {
+      if (unitList[i] === rank) {
+        let e = document.getElementById(`units${i}`);
+        if (!e.innerHTML.contains("dead-player-unit-icon")) {
+          e.innerHTML += `<img src=/assets/eye.png class="dead-player-unit-icon unit-colorize"></img>`;
           return e;
         }
       }
