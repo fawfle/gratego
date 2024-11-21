@@ -104,7 +104,7 @@ export class GameHandler {
       unitElement.onclick = () => this.unitClicked(key);
       unitElement.style.display = "flex";
       unitElement.classList.remove("disabled");
-      unitElement.innerHTML += `<img src=/assets/eye.png class="dead-player-unit-icon unit-colorize"></img>`;
+      //unitElement.innerHTML += `<img src=/assets/skull.png class="dead-player-unit-icon unit-colorize"></img>`;
     }
   }
   hardReset() {
@@ -291,7 +291,7 @@ export class GameHandler {
       if (unitList[i] === rank) {
         let e = document.getElementById(`units${i}`);
         if (!e.innerHTML.contains("dead-player-unit-icon")) {
-          e.innerHTML += `<img src=/assets/eye.png class="dead-player-unit-icon unit-colorize"></img>`;
+          e.innerHTML += `<img src=/assets/skull.png class="dead-player-unit-icon unit-colorize"></img>`;
           return e;
         }
       }
