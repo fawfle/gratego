@@ -357,7 +357,7 @@ input {
 
 #unitDisplay {
   top: 99%; 
-  left: calc(100% - 1vw);
+  left: calc(100% - 1vw + 0.5vh);
 }
 #units {
   grid-template-columns: repeat(5, var(--unit-grid-size)); 
