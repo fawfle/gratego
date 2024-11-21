@@ -341,7 +341,12 @@ export class GameHandler {
   fillBoard() {
     this.deselectAll();
     let i = 99;
+    console.log(Object.values(this.unavailableUnitIds));
     for (const unitElement of Object.values(this.availableUnits)) {
+      console.log(unitElement.unit);
+      console.log(Object.values(this.unavailableUnitIds).includes(unitElement.unit));
+      if (Object.values(this.unavailableUnitIds).includes(unitElement.unit)) continue;
+      
       let space;
       do {
         space = this.spaces[i];

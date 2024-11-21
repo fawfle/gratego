@@ -9,7 +9,7 @@
 }
 body {
   /*background: radial-gradient(circle, rgb(0,138,0) 80%, rgb(0,118,0) 100%);*/
-  background: rgb(0, 138, 0);
+  background: rgb(80, 180, 80);
   background-attachment: fixed;
   color: var(--secondary-color);
 }
